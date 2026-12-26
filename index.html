@@ -831,6 +831,7 @@
             <div class="signup-modal-body">
                 <form id="signupForm">
                     <!-- Step 1 -->
+                    <div style="position:absolute;left:-9999px" aria-hidden="true"><label>Leave this empty <input type="text" name="bt_check" tabindex="-1" autocomplete="off"></label></div>
                     <div class="form-step active" data-step="1">
                         <h2 class="step-title">Business information</h2>
                         <p class="step-subtitle">Tell us about your restaurant</p>
@@ -1023,8 +1024,8 @@
             const stepElement = document.querySelector('.form-step[data-step="' + step + '"]');
             const requiredFields = stepElement.querySelectorAll('[required]');
             for (const field of requiredFields) {
-                if (!field.value) {
-                    field.focus();
+                if (!field.checkValidity()) {
+                    field.reportValidity();
                     field.style.borderColor = '#B42318';
                     setTimeout(() => field.style.borderColor = '', 2000);
                     return false;
@@ -1077,12 +1078,16 @@
             });
         });
 
+        const signupId = crypto.randomUUID ? crypto.randomUUID() : '';
+        const submitErrorText = document.getElementById('submitError').textContent;
+
         signupForm.addEventListener('submit', async function (e) {
             e.preventDefault();
             const termsCheckbox = document.getElementById('agreeTerms');
             const termsError = document.getElementById('termsError');
             const submitError = document.getElementById('submitError');
             submitError.hidden = true;
+            submitError.textContent = submitErrorText;
 
             if (!termsCheckbox.checked) {
                 termsError.hidden = false;
@@ -1096,23 +1101,25 @@
 
             const formData = new FormData(signupForm);
             const data = Object.fromEntries(formData.entries());
+            delete data['orderingMethods[]'];
+            data.orderingMethods = formData.getAll('orderingMethods[]');
+            data.signupId = signupId;
             const selectedPlan = document.querySelector('input[name="selectedPlan"]:checked');
             data.selectedPlan = selectedPlan ? selectedPlan.value : 'free';
-            data.selectedPlanPrice = selectedPlan ? selectedPlan.dataset.price : '0';
             data.billing = (document.getElementById('billingYearly').checked && data.selectedPlan !== 'free') ? 'yearly' : 'monthly';
 
             try {
-                const response = await fetch('/api/make', {
+                const response = await fetch('/api/signup', {
                     method: 'POST',
                     headers: { 'Content-Type': 'application/json' },
-                    body: JSON.stringify({
-                        submission_date: new Date().toISOString(),
-                        form_name: 'Butta Signup',
-                        ...data
-                    })
+                    body: JSON.stringify(data)
                 });
-                if (response.ok) { showSuccessStep(); }
-                else { throw new Error('Submission failed'); }
+                const result = await response.json().catch(() => ({}));
+                if (response.ok && result.ok) { showSuccessStep(); }
+                else {
+                    if (result.message) submitError.textContent = result.message;
+                    throw new Error('Submission failed');
+                }
             } catch (error) {
                 console.error('Submission Error:', error);
                 submitError.hidden = false;
