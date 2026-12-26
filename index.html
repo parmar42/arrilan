@@ -295,7 +295,10 @@
         /* Signup modal */
         .signup-modal { display: none; position: fixed; inset: 0; background: rgba(0,0,0,.6); z-index: 10001; padding: 20px; }
         .signup-modal.active { display: flex; align-items: center; justify-content: center; }
-        .signup-modal-content { background: #fff; width: 100%; max-width: 700px; max-height: 92vh; overflow-y: auto; position: relative; animation: modal-in .2s ease; }
+        .signup-modal-content { background: #fff; width: 100%; max-width: 700px; max-height: 92vh; overflow-y: auto; overscroll-behavior: contain; -webkit-overflow-scrolling: touch; position: relative; animation: modal-in .2s ease; }
+        .signup-modal { overscroll-behavior: contain; }
+        html.modal-open, html.modal-open body { overflow: hidden; }
+        body.modal-open { position: fixed; left: 0; right: 0; width: 100%; }
         @keyframes modal-in { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: none; } }
         .signup-modal-header { padding: 22px 24px 0; position: sticky; top: 0; background: #fff; z-index: 5; }
         .signup-modal-close { position: absolute; top: 10px; right: 12px; background: none; border: 0; font-size: 2rem; line-height: 1; width: 44px; height: 44px; cursor: pointer; }
@@ -348,7 +351,7 @@
         .success p { color: var(--muted); max-width: 26rem; margin: 0 auto 28px; }
         @media (max-width: 640px) {
             .signup-modal { padding: 0; }
-            .signup-modal-content { max-height: 100vh; height: 100vh; }
+            .signup-modal-content { max-height: 100vh; height: 100vh; max-height: 100dvh; height: 100dvh; }
             .two-col, .checks { grid-template-columns: 1fr; }
         }
         @media (prefers-reduced-motion: reduce) {
@@ -573,7 +576,7 @@
                             </div>
                             <p class="vs-note">What a restaurant pays in a month for 100 orders at an average of <span class="currency-symbol">BB$</span><span class="price-amount" data-bbd="40" data-usd="20">40</span>. Butta figures are the monthly fee minus what you earn back. The delivery app figure assumes it keeps 12% of each order. Butta figures use monthly billing. Your numbers will vary.</p>
                         </div>
-                        <div class="plans" id="trial">
+                        <div class="plans">
                             <div class="plan pricing-card">
                                 <h4>Free</h4>
                                 <p class="plan-price"><span class="currency-symbol">BB$</span><span class="price-amount" data-bbd="0" data-usd="0">0</span> <span class="plan-per">/month per location</span></p>
@@ -983,18 +986,50 @@
         const signupForm = document.getElementById('signupForm');
         let currentStep = 1;
 
+        let lockedScrollY = 0;
+        function lockPageScroll() {
+            lockedScrollY = window.scrollY || window.pageYOffset;
+            document.documentElement.classList.add('modal-open');
+            document.body.classList.add('modal-open');
+            document.body.style.top = '-' + lockedScrollY + 'px';
+        }
+        function unlockPageScroll() {
+            if (!document.body.classList.contains('modal-open')) return;
+            document.documentElement.classList.remove('modal-open');
+            document.body.classList.remove('modal-open');
+            document.body.style.top = '';
+            document.documentElement.style.scrollBehavior = 'auto';
+            window.scrollTo(0, lockedScrollY);
+            document.documentElement.style.scrollBehavior = '';
+        }
+
         function openSignupModal(plan) {
             signupModal.classList.add('active');
-            document.body.style.overflow = 'hidden';
+            lockPageScroll();
             const planIdMap = { free: 'planFree', starter: 'planStarter', professional: 'planPro', premium: 'planPremium' };
             const planRadio = document.getElementById(planIdMap[plan || 'free']);
             if (planRadio) { planRadio.checked = true; updatePlanCardSelection(); }
             goToStep(1);
         }
-        function closeModal() { signupModal.classList.remove('active'); document.body.style.overflow = ''; }
+        function closeModal() {
+            if (!signupModal.classList.contains('active')) return;
+            signupModal.classList.remove('active');
+            unlockPageScroll();
+        }
         closeSignupModal.addEventListener('click', closeModal);
-        signupModal.addEventListener('click', e => { if (e.target === signupModal) closeModal(); });
-        document.addEventListener('keydown', e => { if (e.key === 'Escape') { closeModal(); closeMobileMenu(); } });
+        // Close on a backdrop click only when the press also started on the backdrop,
+        // so dragging out of a field (e.g. selecting text) doesn't close the form.
+        let pressStartedOnBackdrop = false;
+        signupModal.addEventListener('pointerdown', e => { pressStartedOnBackdrop = (e.target === signupModal); });
+        signupModal.addEventListener('click', e => {
+            if (e.target === signupModal && pressStartedOnBackdrop) closeModal();
+            pressStartedOnBackdrop = false;
+        });
+        document.addEventListener('keydown', e => {
+            if (e.key !== 'Escape') return;
+            if (signupModal.classList.contains('active')) closeModal();
+            else closeMobileMenu();
+        });
 
         document.querySelectorAll('a[href="#signup"]').forEach(button => {
             button.addEventListener('click', function (e) {
