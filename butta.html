@@ -85,32 +85,71 @@
         .free-note { margin-top: 22px; font-weight: 600; font-size: 1rem; }
         @media (min-width: 960px) { .hero-grid { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); } }
 
-        /* Order 42 demo */
-        .kds { background: var(--butta-navy); border-radius: 14px; padding: clamp(14px, 2vw, 22px); padding-bottom: 120px; color: #fff; }
-        .kds-title { font-weight: 700; font-size: 1rem; margin-bottom: 14px; }
-        .tickets { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
-        .ticket { background: #fff; color: var(--butta-navy); padding: clamp(12px, 2vw, 16px); border-radius: 6px; display: flex; flex-direction: column; gap: 10px; }
-        .ticket.later { background: #DCE3EC; }
-        .ticket-no { font-size: 1.6rem; font-weight: 800; letter-spacing: -0.03em; line-height: 1; }
-        .ticket-items { font-size: 1rem; line-height: 1.45; font-weight: 600; }
-        .ticket-note { font-size: .94rem; line-height: 1.35; }
-        .ticket button { margin-top: auto; font-weight: 700; font-size: 1rem; line-height: 1.2; min-height: 48px; padding: 8px; border: 0; border-radius: 4px; background: var(--butta-deep); cursor: pointer; }
-        .ticket button.done { background: #DCE3EC; }
-        .ticket-state { margin-top: auto; font-weight: 700; font-size: 1rem; padding: 12px 0; }
-        .guest { display: flex; justify-content: flex-end; align-items: flex-end; gap: 20px; margin-top: -104px; padding-right: clamp(12px, 2vw, 26px); }
+        /* Order 42 demo, styled like the real kitchen screen and order tracking page */
+        .kds { display: flex; background: #F5F7F9; border: 9px solid #2A3341; border-radius: 16px; overflow: hidden; color: #111C2B; padding-bottom: 96px; position: relative; }
+        .kds-rail { display: none; }
+        .kds-main { flex: 1 1 0; min-width: 0; padding: clamp(12px, 2vw, 18px); }
+        .kds-top { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 14px; }
+        .kds-title { font-weight: 800; font-size: 1.3rem; letter-spacing: -0.02em; line-height: 1.2; }
+        .kds-count { font-size: .875rem; color: #4A5666; }
+        .chip { display: inline-block; font-size: .8125rem; font-weight: 700; line-height: 1.3; padding: 3px 8px; border-radius: 6px; }
+        .chip.new { background: #E3EDFF; color: #1D4FB8; }
+        .chip.cooking { background: #FFEFCF; color: #7A4300; }
+        .chip.ready, .chip.paid { background: #DDF5E5; color: #0B6237; }
+        .tickets { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+        .ticket { background: #fff; border: 1px solid #DCE1E8; border-top: 4px solid #2563EB; border-radius: 12px; padding: 12px; display: flex; flex-direction: column; gap: 9px; }
+        .ticket.cooking { border-top-color: #E59A0C; }
+        .ticket.ready { border-top-color: #0F7A45; }
+        .ticket-no { font-size: 1.4rem; font-weight: 800; letter-spacing: -0.02em; line-height: 1; }
+        .ticket-from { font-size: .875rem; font-weight: 600; line-height: 1.3; }
+        .chips { display: flex; flex-wrap: wrap; gap: 5px; }
+        .ticket-items { font-size: .9375rem; line-height: 1.35; font-weight: 600; display: grid; gap: 6px; }
+        .ticket-items li { display: grid; grid-template-columns: 1.6em minmax(0, 1fr); }
+        .ticket-items b { color: #0C756C; font-weight: 800; }
+        .ticket-items small { grid-column: 2; font-size: .875rem; color: #7A4300; }
+        .ticket button { margin-top: auto; font-weight: 700; font-size: 1rem; line-height: 1.2; min-height: 48px; padding: 8px; border: 0; border-radius: 10px; background: #0C756C; color: #fff; cursor: pointer; }
+        .ticket.cooking button { background: #0F7A45; }
+        .ticket.ready button { background: #E6EAEF; color: #111C2B; }
+        .ticket-state { margin-top: auto; font-size: .875rem; color: #4A5666; padding: 14px 0; }
+        .guest { position: relative; display: flex; justify-content: flex-end; align-items: flex-end; gap: 20px; margin-top: -92px; padding-right: clamp(12px, 2vw, 26px); }
         .guest-hint { flex: 1 1 0; min-width: 0; font-size: 1rem; line-height: 1.4; font-weight: 600; }
-        .phone { flex: none; width: 214px; background: var(--butta-ink); border-radius: 30px; padding: 9px; }
-        .phone-screen { background: var(--butta-cream); border-radius: 22px; padding: 26px 16px 24px; font-size: .94rem; }
-        .phone-status { font-size: 1.7rem; font-weight: 800; letter-spacing: -0.03em; line-height: 1.1; margin-top: 4px; }
-        .steps-bar { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 5px; margin: 16px 0 14px; }
-        .steps-bar span { height: 8px; background: #D9CFB4; }
-        .steps-bar span.on { background: var(--butta-navy); }
-        .phone-note { line-height: 1.4; min-height: 2.8em; }
-        .phone-items { margin-top: 14px; padding-top: 14px; border-top: 2px solid var(--butta-navy); line-height: 1.6; }
+        .phone { flex: none; width: 250px; background: #1B2431; border-radius: 32px; padding: 8px; }
+        .phone-screen { background: var(--butta-navy); border-radius: 24px; overflow: hidden; }
+        .phone-head { color: #fff; padding: 24px 16px 14px; }
+        .phone-paid { display: flex; align-items: center; gap: 7px; font-size: .8125rem; font-weight: 600; }
+        .phone-paid svg { flex: none; }
+        .phone-status { font-size: 1.35rem; font-weight: 800; letter-spacing: -0.025em; line-height: 1.15; margin-top: 8px; }
+        .phone-sheet { background: #fff; color: var(--butta-navy); border-radius: 14px 14px 0 0; padding: 14px 16px 20px; }
+        .steps-bar { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 5px; font-size: .75rem; font-weight: 600; color: #5A6675; }
+        .steps-bar span { border-top: 4px solid #DFE4EA; padding-top: 5px; }
+        .steps-bar span.on { border-top-color: var(--butta-navy); color: var(--butta-navy); }
+        .phone-note { font-size: .9375rem; line-height: 1.4; margin-top: 8px; }
+        .phone-order { margin-top: 10px; padding-top: 10px; border-top: 1px solid #DFE4EA; font-size: .875rem; line-height: 1.5; }
+        .phone-order strong { display: block; font-size: 1.6rem; line-height: 1.15; letter-spacing: -0.01em; margin-bottom: 4px; }
+        @media (min-width: 560px) {
+            .kds-rail { display: block; flex: none; width: 66px; background: #111C2B; margin-bottom: -96px; padding: 16px 9px; color: #fff; font-size: .75rem; font-weight: 600; text-align: center; }
+            .kds-rail img { width: 48px; height: auto; margin-bottom: 16px; }
+            .kds-rail span { display: block; padding: 9px 0; border-radius: 8px; }
+            .kds-rail .here { background: #0C756C; }
+        }
         @media (max-width: 479px) {
             .guest { flex-direction: column-reverse; align-items: center; gap: 16px; padding-right: 0; }
             .guest-hint { flex: none; text-align: center; max-width: 18em; }
         }
+
+        @media (max-width: 359px) {
+            .kds-main { padding: 10px 6px; }
+            .tickets { gap: 6px; }
+            .ticket { padding: 10px 7px; }
+            .ticket-items { font-size: .875rem; }
+            .ticket-items li { grid-template-columns: 1.45em minmax(0, 1fr); }
+        }
+
+        /* Product screens */
+        .screens { background: #071A33; color: #fff; }
+        .screens figure { margin: 0 auto; max-width: 1920px; }
+        .screens img { width: 100%; height: auto; }
+        .screens figcaption { padding-top: 4px; padding-bottom: 36px; font-size: 1rem; color: var(--on-navy); }
 
         /* How it works */
         .how-grid { margin-top: 44px; display: grid; gap: 40px 64px; align-items: start; }
@@ -245,33 +284,40 @@
 
             <div>
                 <div class="kds">
-                    <p class="kds-title">Kitchen screen</p>
-                    <div class="tickets">
-                        <div class="ticket">
-                            <div class="ticket-no">#42</div>
-                            <div class="ticket-items">2 Flying fish cutters<br>1 Macaroni pie<br>1 Mauby</div>
-                            <div class="ticket-note">No pepper sauce on one</div>
-                            <button type="button" id="advance">Start preparing</button>
-                        </div>
-                        <div class="ticket later">
-                            <div class="ticket-no">#41</div>
-                            <div class="ticket-items">1 Grilled mahi mahi<br>1 Rice and peas</div>
-                            <div class="ticket-note">Table 6</div>
-                            <div class="ticket-state">Preparing</div>
+                    <div class="kds-rail" aria-hidden="true"><img src="/butta_gold.png" alt=""><span class="here">Tickets</span><span>All day</span><span>Recall</span><span>Settings</span></div>
+                    <div class="kds-main">
+                        <div class="kds-top"><div><p class="kds-title">Kitchen</p><p class="kds-count">2 tickets</p></div><span class="chip ready">Online</span></div>
+                        <div class="tickets">
+                            <div class="ticket" id="ticket42">
+                                <div class="ticket-no">#42</div>
+                                <div class="ticket-from">Marcus, collecting</div>
+                                <div class="chips"><span class="chip new" id="ticketChip">New</span><span class="chip paid">Paid</span></div>
+                                <ul class="ticket-items"><li><b>2&times;</b> Flying fish cutter <small>No pepper sauce on one</small></li><li><b>1&times;</b> Macaroni pie</li><li><b>1&times;</b> Mauby</li></ul>
+                                <button type="button" id="advance">Start cooking</button>
+                            </div>
+                            <div class="ticket cooking">
+                                <div class="ticket-no">#41</div>
+                                <div class="ticket-from">Table 6</div>
+                                <div class="chips"><span class="chip cooking">Cooking</span></div>
+                                <ul class="ticket-items"><li><b>1&times;</b> Grilled mahi mahi</li><li><b>1&times;</b> Rice and peas</li></ul>
+                                <div class="ticket-state">1 of 2 done</div>
+                            </div>
                         </div>
                     </div>
                 </div>
                 <div class="guest">
                     <p class="guest-hint">Tap the button on order 42 and watch the guest's phone.</p>
                     <div class="phone">
-                        <div class="phone-screen">
-                            <div>Your order #42</div>
-                            <div aria-live="polite">
-                                <div class="phone-status" id="guestStatus">Received</div>
-                                <div class="steps-bar" id="guestBars" aria-hidden="true"><span class="on"></span><span></span><span></span></div>
-                                <div class="phone-note" id="guestNote">The kitchen has your order.</div>
+                        <div class="phone-screen" aria-live="polite">
+                            <div class="phone-head">
+                                <div class="phone-paid"><svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><circle cx="9" cy="9" r="9" fill="#1E9A55"/><path d="M5 9.3l2.7 2.7L13 6.6" fill="none" stroke="#fff" stroke-width="2"/></svg>Paid, order placed</div>
+                                <div class="phone-status" id="guestStatus">We have your order</div>
                             </div>
-                            <div class="phone-items">2 Flying fish cutters<br>1 Macaroni pie<br>1 Mauby</div>
+                            <div class="phone-sheet">
+                                <div class="steps-bar" id="guestBars" aria-hidden="true"><span class="on">Received</span><span>Preparing</span><span>Ready</span></div>
+                                <p class="phone-note" id="guestNote">The kitchen will start soon.</p>
+                                <div class="phone-order">Your order number<strong>#42</strong>2&times; Flying fish cutter<br>1&times; Macaroni pie<br>1&times; Mauby</div>
+                            </div>
                         </div>
                     </div>
                 </div>
@@ -280,6 +326,16 @@
     </header>
 
     <main id="main">
+        <section class="screens" aria-label="Butta screens">
+            <figure>
+                <picture>
+                    <source media="(max-width: 640px)" srcset="/butta-screens-m.webp" width="1250" height="712">
+                    <img src="/butta-screens.webp" alt="Butta on a kitchen screen, a staff tablet and a guest's phone, showing orders, the menu and order tracking" width="1920" height="795">
+                </picture>
+                <figcaption class="wrap">Your kitchen, your staff and your guests all see the same order. The staff tablet comes with Professional and Premium.</figcaption>
+            </figure>
+        </section>
+
         <section id="how" class="wrap band">
             <h2>How an order moves</h2>
             <div class="how-grid">
@@ -448,18 +504,20 @@
 
         // Order 42 demo
         const stages = [
-            ['Start preparing', 'Received', 'The kitchen has your order.'],
-            ['Mark ready', 'Preparing', 'Your food is being made now.'],
-            ['Ready. Start again', 'Ready', 'Come and collect it.']
+            { ticket: '', chip: 'New', button: 'Start cooking', status: 'We have your order', note: 'The kitchen will start soon.' },
+            { ticket: 'cooking', chip: 'Cooking', button: 'Mark ready', status: 'The kitchen is on it', note: 'Your order is being prepared.' },
+            { ticket: 'ready', chip: 'Ready', button: 'Start again', status: 'Your order is ready', note: 'Come and collect it.' }
         ];
         let stage = 0;
         $('advance').addEventListener('click', () => {
             stage = (stage + 1) % 3;
-            const [button, status, note] = stages[stage];
-            $('advance').textContent = button;
-            $('advance').classList.toggle('done', stage === 2);
-            $('guestStatus').textContent = status;
-            $('guestNote').textContent = note;
+            const now = stages[stage];
+            $('ticket42').className = 'ticket ' + now.ticket;
+            $('ticketChip').className = 'chip ' + (now.ticket || 'new');
+            $('ticketChip').textContent = now.chip;
+            $('advance').textContent = now.button;
+            $('guestStatus').textContent = now.status;
+            $('guestNote').textContent = now.note;
             [...$('guestBars').children].forEach((bar, i) => bar.classList.toggle('on', i <= stage));
         });
 
