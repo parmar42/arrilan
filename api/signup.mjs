@@ -1,11 +1,9 @@
 // POST /api/signup: saves a Butta signup, then emails Arrilan and the restaurant.
-// Needs these in Vercel > Settings > Environment Variables:
-//   BUTTA_SUPABASE_URL, BUTTA_SUPABASE_SECRET_KEY, RESEND_API_KEY
-// Optional: SIGNUP_FROM, SIGNUP_ALERT_TO
+// The settings it needs in Vercel are listed at the top of _butta.mjs.
 import { createHmac, randomUUID } from 'node:crypto';
-
-const FROM = process.env.SIGNUP_FROM || 'Arrilan Digital Studio <signups@arrilan.com>';
-const ALERT_TO = process.env.SIGNUP_ALERT_TO || 'arrilan.solutions@gmail.com';
+import {
+  ALERT_TO, COUNTRIES, UUID, block, emailTable, esc, line, sendEmail, setupPath, siteUrl, supabase, validDate, wrap,
+} from './_butta.mjs';
 
 const MAX_PER_IP_PER_HOUR = 5;
 const MAX_CONFIRMATIONS_PER_EMAIL_PER_DAY = 2;
@@ -17,25 +15,9 @@ const PLANS = {
   professional: { name: 'Professional', monthly: 149, yearly: 1490 },
   premium: { name: 'Premium', monthly: 249, yearly: 2490 },
 };
-const COUNTRIES = {
-  BB: 'Barbados', TT: 'Trinidad & Tobago', JM: 'Jamaica', GD: 'Grenada', LC: 'Saint Lucia',
-  VC: 'Saint Vincent', AG: 'Antigua & Barbuda', DM: 'Dominica', KN: 'Saint Kitts & Nevis', other: 'Other',
-};
 const METHODS = ['whatsapp', 'phone', 'walkin', 'instagram', 'delivery-platform', 'other'];
-const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
 
-const line = (v, max = 200) =>
-  typeof v === 'string' ? v.replace(/[\u0000-\u001f\u007f]+/g, ' ').trim().slice(0, max) : '';
-const block = (v, max = 2000) =>
-  typeof v === 'string' ? v.replace(/\u0000/g, '').trim().slice(0, max) : '';
 const yesNo = (v) => (v === 'yes' ? true : v === 'no' ? false : null);
-const esc = (v) => String(v).replace(/[&<>"']/g, (c) => `&#${c.charCodeAt(0)};`);
-
-function validDate(v) {
-  if (!/^\d{4}-\d{2}-\d{2}$/.test(v || '')) return null;
-  const d = new Date(`${v}T00:00:00Z`);
-  return !Number.isNaN(d.getTime()) && d.toISOString().startsWith(v) ? v : null;
-}
 
 function readSignup(b) {
   const plan = Object.hasOwn(PLANS, b.selectedPlan) ? b.selectedPlan : 'free';
@@ -79,18 +61,7 @@ function readSignup(b) {
   return { row, error };
 }
 
-async function db(query, options = {}) {
-  const key = process.env.BUTTA_SUPABASE_SECRET_KEY;
-  const headers = { apikey: key, 'Content-Type': 'application/json', ...options.headers };
-  if (key.startsWith('eyJ')) headers.Authorization = `Bearer ${key}`; // older service_role keys
-  const base = process.env.BUTTA_SUPABASE_URL.replace(/\/+$/, '');
-  const r = await fetch(`${base}/rest/v1/butta_signups?${query}`, {
-    ...options, headers, signal: AbortSignal.timeout(8000),
-  });
-  const text = await r.text();
-  if (!r.ok) throw new Error(`Supabase ${r.status}: ${text.slice(0, 300)}`);
-  return text ? JSON.parse(text) : null;
-}
+const db = (query, options) => supabase(`rest/v1/butta_signups?${query}`, options);
 
 async function countSince(column, value, ms, limit) {
   const since = new Date(Date.now() - ms).toISOString();
@@ -98,24 +69,8 @@ async function countSince(column, value, ms, limit) {
   return (await db(q.toString())).length;
 }
 
-async function sendEmail(idempotencyKey, message) {
-  const r = await fetch('https://api.resend.com/emails', {
-    method: 'POST',
-    headers: {
-      Authorization: `Bearer ${process.env.RESEND_API_KEY}`,
-      'Content-Type': 'application/json',
-      'Idempotency-Key': idempotencyKey,
-    },
-    body: JSON.stringify({ from: FROM, ...message }),
-    signal: AbortSignal.timeout(8000),
-  });
-  if (!r.ok) throw new Error(`Resend ${r.status}: ${(await r.text()).slice(0, 300)}`);
-}
-
 const priceText = (s) =>
   s.plan === 'free' ? 'BB$0' : `BB$${s.price_bbd.toLocaleString('en-US')} a ${s.billing === 'yearly' ? 'year' : 'month'}`;
-const wrap = (inner) =>
-  `<div style="font-family:Arial,sans-serif;font-size:16px;line-height:1.5;color:#000;max-width:600px">${inner}</div>`;
 
 function alertEmail(s) {
   const yn = (v) => (v === null ? '' : v ? 'Yes' : 'No');
@@ -133,25 +88,26 @@ function alertEmail(s) {
     reply_to: s.email,
     subject: `New Butta signup: ${s.business_name} (${PLANS[s.plan].name})`,
     text: rows.map(([k, v]) => `${k}: ${v}`).join('\n'),
-    html: wrap(`<h2 style="margin:0 0 16px">New Butta signup</h2><table style="border-collapse:collapse">${rows
-      .map(([k, v]) => `<tr><td style="padding:6px 16px 6px 0;vertical-align:top;font-weight:bold">${k}</td><td style="padding:6px 0;white-space:pre-wrap">${esc(v)}</td></tr>`)
-      .join('')}</table>`),
+    html: wrap(`<h2 style="margin:0 0 16px">New Butta signup</h2>${emailTable(rows)}`),
   };
 }
 
 function confirmationEmail(s) {
+  const path = setupPath(s.id);
+  const link = path && siteUrl() + path;
   const paras = [
     `Hi ${s.contact_name},`,
     `Thank you for signing ${s.business_name} up for Butta. We have your details, and we'll call you within 24 hours, Monday to Saturday, to complete your setup.`,
     `Your plan: ${PLANS[s.plan].name}, ${priceText(s)}.`,
     'If you need to change anything, just reply to this email.',
   ];
+  const setup = 'Next, tell us about your restaurant and add your menu. It is five short steps, and you can stop and come back with this link. It is private to you, so please do not share it.';
   return {
     to: [s.email],
     reply_to: ALERT_TO,
     subject: 'We have your Butta signup',
-    text: `${paras.join('\n\n')}\n\nArrilan Digital Studio\nhttps://arrilan.com`,
-    html: wrap(`${paras.map((p) => `<p>${esc(p)}</p>`).join('')}<p>Arrilan Digital Studio<br><a href="https://arrilan.com">arrilan.com</a></p>`),
+    text: `${paras.join('\n\n')}${link ? `\n\n${setup}\n${link}` : ''}\n\nArrilan Digital Studio\nhttps://arrilan.com`,
+    html: wrap(`${paras.map((p) => `<p>${esc(p)}</p>`).join('')}${link ? `<p>${esc(setup)}</p><p><a href="${esc(link)}" style="display:inline-block;background:#0B2545;color:#ffffff;font-weight:bold;padding:14px 24px;text-decoration:none">Set up my restaurant</a></p>` : ''}<p>Arrilan Digital Studio<br><a href="https://arrilan.com">arrilan.com</a></p>`),
   };
 }
 
@@ -197,7 +153,11 @@ export default async function handler(req, res) {
       body: JSON.stringify(row),
     });
     // Same form sent twice (double tap, weak signal): already saved, so stop here.
-    if (!saved || saved.length === 0) return res.status(200).json({ ok: true });
+    // The setup link is only given again to the same email address.
+    if (!saved || saved.length === 0) {
+      const same = await db(`select=id&id=eq.${row.id}&email=eq.${encodeURIComponent(row.email)}`);
+      return res.status(200).json({ ok: true, setup: same.length ? setupPath(row.id) : null });
+    }
   } catch (e) {
     console.error('Signup not saved:', e.message);
     return res.status(502).json({ ok: false });
@@ -224,5 +184,5 @@ export default async function handler(req, res) {
   } catch (e) {
     console.error('Could not record email status:', row.id, e.message);
   }
-  return res.status(200).json({ ok: true });
+  return res.status(200).json({ ok: true, setup: setupPath(row.id) });
 }

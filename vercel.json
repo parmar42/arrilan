@@ -4,8 +4,21 @@
       "source": "/(.*)",
       "headers": [
         {
-          "key": "Link", 
+          "key": "Link",
           "value": "<https://arrilan.com/$1>; rel=\"canonical\""
+        }
+      ]
+    },
+    {
+      "source": "/butta/setup",
+      "headers": [
+        {
+          "key": "X-Robots-Tag",
+          "value": "noindex, nofollow"
+        },
+        {
+          "key": "Referrer-Policy",
+          "value": "no-referrer"
         }
       ]
     }
@@ -20,13 +33,21 @@
       "source": "/butta.html",
       "destination": "/butta",
       "permanent": true
+    },
+    {
+      "source": "/butta-setup.html",
+      "destination": "/butta/setup",
+      "permanent": true
     }
   ],
   "rewrites": [
     {
       "source": "/butta",
       "destination": "/butta.html"
+    },
+    {
+      "source": "/butta/setup",
+      "destination": "/butta-setup.html"
     }
   ]
 }
-

@@ -1,0 +1,454 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <!-- No analytics or chat scripts here: the address holds the restaurant's private link. -->
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Set up your restaurant on Butta</title>
+    <meta name="robots" content="noindex, nofollow">
+    <meta name="referrer" content="no-referrer">
+    <meta name="theme-color" content="#FFD43B">
+    <link rel="icon" href="/arrilan-favicon.ico">
+    <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png">
+    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        :root { --yellow: #FFD43B; --navy: #0B2545; --cream: #FFF8E7; --ink: #15140F; --muted: #3C4A5F; --field: #7C8AA0; --error: #B42318; }
+        *, *::before, *::after { box-sizing: border-box; }
+        html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
+        body { margin: 0; min-height: 100vh; font-family: 'Archivo', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif; font-size: 1.0625rem; line-height: 1.5; color: var(--navy); background: var(--yellow); overflow-wrap: break-word; -webkit-font-smoothing: antialiased; }
+        h1, h2, p, ol, ul { margin: 0; }
+        ol, ul { padding: 0; list-style: none; }
+        a { color: inherit; }
+        button, input, select, textarea { font: inherit; color: inherit; }
+        [hidden] { display: none !important; }
+        :focus-visible { outline: 3px solid var(--navy); outline-offset: 3px; }
+        .page { max-width: 1200px; margin: 0 auto; padding: 18px clamp(16px, 4vw, 48px) 64px; }
+        .top { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 4px 24px; margin-bottom: clamp(18px, 3vw, 40px); }
+        .top img { display: block; height: 40px; width: auto; }
+        .top a { padding: 10px 0; font-weight: 700; text-underline-offset: 4px; }
+        .grid { display: grid; gap: 24px 64px; align-items: start; }
+        .grid > * { min-width: 0; }
+        aside h2 { font-size: 1.625rem; font-weight: 800; line-height: 1.15; letter-spacing: -0.025em; }
+        aside p { margin-top: 10px; }
+        aside ol { display: none; margin-top: 26px; }
+        aside li { border-top: 1px solid var(--navy); }
+        aside button { width: 100%; min-height: 56px; padding: 8px 0; border: 0; background: none; font-weight: 500; text-align: left; cursor: pointer; }
+        aside button[aria-current] { font-weight: 800; }
+        aside button:hover { text-decoration: underline; text-underline-offset: 4px; }
+        @media (min-width: 860px) {
+            .grid { grid-template-columns: minmax(0, 1fr) minmax(0, 2.4fr); }
+            aside ol { display: block; }
+        }
+        .card { background: #fff; padding: clamp(20px, 3.6vw, 48px); }
+        .count { font-weight: 700; font-size: 1rem; margin-bottom: 10px; }
+        .bar { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 6px; margin-bottom: 28px; }
+        .bar span { height: 8px; background: #D5DBE3; }
+        .bar span.on { background: var(--navy); }
+        h1 { font-size: clamp(2rem, 3.6vw, 2.875rem); font-weight: 800; line-height: 1.05; letter-spacing: -0.035em; }
+        h1:focus { outline: none; }
+        .sub { margin: 10px 0 28px; font-size: 1.125rem; color: var(--muted); }
+        .fields { display: grid; grid-template-columns: minmax(0, 1fr); gap: 24px; }
+        .pair { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 200px), 1fr)); gap: 20px; }
+        .pair > * { min-width: 0; }
+        .name, legend { display: block; padding: 0; font-weight: 700; margin-bottom: 7px; }
+        fieldset { border: 0; margin: 0; padding: 0; min-width: 0; }
+        .in { display: block; width: 100%; min-width: 0; max-width: 100%; min-height: 54px; padding: 12px 14px; border: 2px solid var(--field); border-radius: 0; background-color: #fff; }
+        textarea.in { resize: vertical; }
+        /* iPhones give date and time fields their own width unless their built-in look is turned off */
+        input[type="date"].in, input[type="time"].in { -webkit-appearance: none; appearance: none; }
+        .in::-webkit-date-and-time-value { text-align: left; }
+        .in:focus { outline: 3px solid var(--yellow); outline-offset: 0; border-color: var(--navy); }
+        .picks { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 146px), 1fr)); gap: 10px; }
+        .picks.days { grid-template-columns: repeat(auto-fill, minmax(84px, 1fr)); gap: 8px; }
+        .picks.wide { grid-template-columns: repeat(auto-fill, minmax(min(100%, 200px), 1fr)); }
+        .pick { display: flex; align-items: center; gap: 10px; min-height: 50px; padding: 4px 11px; border: 2px solid var(--field); line-height: 1.25; cursor: pointer; }
+        .pick:has(input:checked) { border-color: var(--navy); background: var(--cream); }
+        input[type="checkbox"], input[type="radio"] { width: 20px; height: 20px; margin: 0; flex: none; accent-color: var(--navy); }
+        .plain { display: flex; align-items: center; gap: 12px; min-height: 44px; cursor: pointer; }
+        .drop { position: relative; border: 2px dashed var(--navy); background: var(--cream); padding: 28px 20px; text-align: center; }
+        .drop.over { background: var(--yellow); }
+        .drop strong { display: block; font-size: 1.25rem; line-height: 1.3; }
+        .drop p { margin: 6px 0 18px; font-size: 1rem; }
+        .btn { display: inline-block; font-size: 1.125rem; font-weight: 700; line-height: 1.3; padding: 14px 28px; border: 2px solid var(--navy); background: var(--navy); color: #fff; text-align: center; text-decoration: none; cursor: pointer; }
+        .btn:hover { background: var(--ink); }
+        .btn.line { background: #fff; color: var(--navy); }
+        .btn.line:hover { background: var(--cream); }
+        .btn:disabled, .skip:disabled { opacity: .6; cursor: default; }
+        #fileInput { position: absolute; width: 1px; height: 1px; opacity: 0; }
+        #fileInput:focus-visible + .btn { outline: 3px solid var(--navy); outline-offset: 3px; }
+        .files { display: grid; grid-template-columns: minmax(0, 1fr); gap: 8px; }
+        .files:empty { display: none; }
+        .files li { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: 2px 14px; border: 2px solid #D5DBE3; padding: 8px 8px 8px 14px; }
+        .files .file-name { font-weight: 600; overflow-wrap: anywhere; line-height: 1.3; }
+        .files .file-state { grid-column: 1; font-size: .9375rem; color: var(--muted); }
+        .files .bad .file-state { color: var(--error); font-weight: 600; }
+        .files button { grid-column: 2; grid-row: 1 / span 2; min-height: 44px; padding: 0 10px; border: 0; background: none; font-weight: 700; text-decoration: underline; text-underline-offset: 4px; cursor: pointer; }
+        .err { color: var(--error); font-weight: 600; margin-top: 20px; }
+        .go { margin-top: 32px; display: flex; flex-wrap: wrap; align-items: center; gap: 12px 24px; }
+        .skip { min-height: 44px; padding: 0; border: 0; background: none; font-weight: 700; text-decoration: underline; text-underline-offset: 4px; cursor: pointer; }
+        .big { font-size: 1.1875rem; margin: 16px 0 28px; max-width: 32em; }
+        .after li { padding: 18px 0; border-top: 2px solid var(--navy); }
+        .after strong { display: block; font-size: 1.25rem; }
+        @media (max-width: 479px) { .go .btn { flex: 1 1 auto; } .go #save { flex-basis: 100%; } }
+    </style>
+</head>
+<body>
+    <div class="page">
+        <header class="top"><a href="/butta" aria-label="Butta"><img src="/butta_navy.png" alt="Butta" width="119" height="40"></a><a href="https://wa.me/12462352393" target="_blank" rel="noopener">Need help? WhatsApp us</a></header>
+
+        <main class="card" id="message" aria-live="polite">
+            <h1 id="messageTitle">Opening your setup page</h1>
+            <p class="big" id="messageText">One moment.</p>
+            <noscript><p class="big">This page needs JavaScript. You can set up on <a href="https://wa.me/12462352393">WhatsApp</a> instead.</p></noscript>
+            <button type="button" class="btn" id="retry" hidden>Try again</button>
+            <a class="btn" id="messageHelp" href="https://wa.me/12462352393" target="_blank" rel="noopener" hidden>Message us on WhatsApp</a>
+        </main>
+
+        <div class="grid" id="setup" hidden>
+            <aside>
+                <h2>Set up <span id="business">your restaurant</span></h2>
+                <p>Skip anything you don't have yet. Your answers are saved after each step, and the link in your email brings you back.</p>
+                <ol id="stepList">
+                    <li><button type="button" data-go="1">1. Where you are</button></li>
+                    <li><button type="button" data-go="2">2. When and how you serve</button></li>
+                    <li><button type="button" data-go="3">3. Your menu</button></li>
+                    <li><button type="button" data-go="4">4. How you work now</button></li>
+                    <li><button type="button" data-go="5">5. Your setup call</button></li>
+                </ol>
+            </aside>
+            <main class="card">
+                <form id="form" novalidate autocomplete="on">
+                    <p class="count" id="count">Step 1 of 5</p>
+                    <div class="bar" id="bar" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span></div>
+
+                    <section data-step="1">
+                        <h1 tabindex="-1">Where you are</h1>
+                        <p class="sub">Guests see this on your ordering page.</p>
+                        <div class="fields">
+                            <div><label class="name" for="address">Street address</label><input class="in" id="address" name="address" type="text" maxlength="200" autocomplete="street-address"></div>
+                            <div class="pair">
+                                <div><label class="name" for="city">City or parish</label><input class="in" id="city" name="city" type="text" maxlength="100" autocomplete="address-level2"></div>
+                                <div><label class="name" for="country">Country</label><select class="in" id="country" name="country"><option value="">Choose one</option><option value="BB">Barbados</option><option value="TT">Trinidad &amp; Tobago</option><option value="JM">Jamaica</option><option value="GD">Grenada</option><option value="LC">Saint Lucia</option><option value="VC">Saint Vincent</option><option value="AG">Antigua &amp; Barbuda</option><option value="DM">Dominica</option><option value="KN">Saint Kitts &amp; Nevis</option><option value="other">Other</option></select></div>
+                            </div>
+                            <div><label class="name" for="cuisine">Type of food</label><select class="in" id="cuisine" name="cuisine"><option value="">Choose one</option><option value="caribbean">Caribbean</option><option value="chinese">Chinese</option><option value="italian">Italian</option><option value="fast-food">Fast food</option><option value="seafood">Seafood</option><option value="bakery">Bakery or cafe</option><option value="fusion">Fusion</option><option value="other">Other</option></select></div>
+                        </div>
+                    </section>
+
+                    <section data-step="2" hidden>
+                        <h1 tabindex="-1">When and how you serve</h1>
+                        <p class="sub">Orders only come in while you're open.</p>
+                        <div class="fields">
+                            <fieldset><legend>Days you open</legend><div class="picks days">
+                                <label class="pick"><input type="checkbox" name="days" value="mon"><span>Mon</span></label><label class="pick"><input type="checkbox" name="days" value="tue"><span>Tue</span></label><label class="pick"><input type="checkbox" name="days" value="wed"><span>Wed</span></label><label class="pick"><input type="checkbox" name="days" value="thu"><span>Thu</span></label><label class="pick"><input type="checkbox" name="days" value="fri"><span>Fri</span></label><label class="pick"><input type="checkbox" name="days" value="sat"><span>Sat</span></label><label class="pick"><input type="checkbox" name="days" value="sun"><span>Sun</span></label>
+                            </div></fieldset>
+                            <div class="pair">
+                                <div><label class="name" for="opens">Opening time</label><input class="in" id="opens" name="opens" type="time"></div>
+                                <div><label class="name" for="closes">Closing time</label><input class="in" id="closes" name="closes" type="time"></div>
+                            </div>
+                            <div><label class="name" for="hoursNote">Any days with different hours?</label><input class="in" id="hoursNote" name="hoursNote" type="text" maxlength="300" placeholder="e.g. Friday until 11 pm"></div>
+                            <fieldset><legend>How guests get their food</legend><div class="picks">
+                                <label class="pick"><input type="checkbox" name="serves" value="pickup"><span>Pickup</span></label><label class="pick"><input type="checkbox" name="serves" value="delivery"><span>Delivery</span></label><label class="pick"><input type="checkbox" name="serves" value="dine-in"><span>Dine-in</span></label>
+                            </div></fieldset>
+                        </div>
+                    </section>
+
+                    <section data-step="3" hidden>
+                        <h1 tabindex="-1">Your menu</h1>
+                        <p class="sub" id="menuLine">We'll add your first 20 items for you. You can add the rest yourself any time.</p>
+                        <div class="fields">
+                            <div class="drop" id="drop">
+                                <strong>Add photos or a PDF of your menu</strong>
+                                <p>Clear phone photos are fine. Up to 10 files, 10 MB each.</p>
+                                <input id="fileInput" type="file" multiple accept="image/jpeg,image/png,image/webp,image/heic,image/heif,application/pdf,.pdf,.heic,.heif">
+                                <label class="btn" for="fileInput">Choose files</label>
+                            </div>
+                            <ul class="files" id="files" aria-label="Your menu files" aria-live="polite"></ul>
+                            <div><label class="name" for="menuLink">Or paste a link to it</label><input class="in" id="menuLink" name="menuLink" type="text" inputmode="url" autocapitalize="none" maxlength="500" placeholder="Website, Instagram or Facebook"></div>
+                            <label class="plain"><input type="checkbox" name="menuByWhatsApp"><span>I'll send it on WhatsApp instead</span></label>
+                        </div>
+                    </section>
+
+                    <section data-step="4" hidden>
+                        <h1 tabindex="-1">How you work now</h1>
+                        <p class="sub">So Butta fits what your team already does.</p>
+                        <div class="fields">
+                            <fieldset><legend>How orders reach you today</legend><div class="picks">
+                                <label class="pick"><input type="checkbox" name="orders" value="whatsapp"><span>WhatsApp</span></label><label class="pick"><input type="checkbox" name="orders" value="phone"><span>Phone calls</span></label><label class="pick"><input type="checkbox" name="orders" value="walkin"><span>Walk-ins</span></label><label class="pick"><input type="checkbox" name="orders" value="instagram"><span>Instagram</span></label><label class="pick"><input type="checkbox" name="orders" value="delivery-platform"><span>Delivery app</span></label><label class="pick"><input type="checkbox" name="orders" value="other"><span>Other</span></label>
+                            </div></fieldset>
+                            <fieldset><legend>Payments you take</legend><div class="picks">
+                                <label class="pick"><input type="checkbox" name="pays" value="cash"><span>Cash</span></label><label class="pick"><input type="checkbox" name="pays" value="card"><span>Card</span></label><label class="pick"><input type="checkbox" name="pays" value="bimpay"><span>BimPay</span></label><label class="pick"><input type="checkbox" name="pays" value="1stpay"><span>1stPay</span></label>
+                            </div></fieldset>
+                            <fieldset><legend>Do you have a POS system?</legend><div class="picks">
+                                <label class="pick"><input type="radio" name="hasPos" value="yes"><span>Yes</span></label><label class="pick"><input type="radio" name="hasPos" value="no"><span>No</span></label>
+                            </div></fieldset>
+                            <div id="posBox" hidden><label class="name" for="posName">Which one?</label><input class="in" id="posName" name="posName" type="text" maxlength="80" placeholder="e.g. Square, Toast, Clover"></div>
+                        </div>
+                    </section>
+
+                    <section data-step="5" hidden>
+                        <h1 tabindex="-1">Your setup call</h1>
+                        <p class="sub">We'll go through everything together before you go live.</p>
+                        <div class="fields">
+                            <div class="pair"><div><label class="name" for="setupDate">Preferred setup date</label><input class="in" id="setupDate" name="setupDate" type="date"></div></div>
+                            <fieldset><legend>Best time to call</legend><div class="picks wide">
+                                <label class="pick"><input type="radio" name="callTime" value="morning"><span>Morning, 9 to 12</span></label><label class="pick"><input type="radio" name="callTime" value="afternoon"><span>Afternoon, 12 to 4</span></label><label class="pick"><input type="radio" name="callTime" value="evening"><span>Evening, 4 to 7</span></label>
+                            </div></fieldset>
+                            <div><label class="name" for="notes">Anything else we should know? (optional)</label><textarea class="in" id="notes" name="notes" rows="4" maxlength="2000"></textarea></div>
+                        </div>
+                    </section>
+
+                    <p class="err" id="error" role="alert" hidden></p>
+                    <div class="go">
+                        <button type="submit" class="btn" id="save">Save and continue</button>
+                        <button type="button" class="btn line" id="back" hidden>Back</button>
+                        <button type="button" class="skip" id="skip">Skip this step</button>
+                    </div>
+                </form>
+
+                <div id="done" hidden>
+                    <h1 tabindex="-1" id="doneTitle">You're all done</h1>
+                    <p class="big">Thank you. Here's what happens next.</p>
+                    <ol class="after">
+                        <li><strong>1. We load your menu</strong>We'll message you if we still need it, or if a price isn't clear.</li>
+                        <li><strong>2. We call you</strong>Within 24 hours, Monday to Saturday. We'll fill in anything you skipped.</li>
+                        <li><strong>3. You take your first order</strong>Share your link or QR code when you're happy with it.</li>
+                    </ol>
+                    <p style="margin-top:20px"><button type="button" class="btn line" id="change">Change my answers</button></p>
+                </div>
+            </main>
+        </div>
+    </div>
+
+    <script>
+        const $ = id => document.getElementById(id);
+        const form = $('form');
+        const sections = [...form.querySelectorAll('[data-step]')];
+        const MAX_FILES = 10, MAX_BYTES = 10 * 1024 * 1024;
+        const token = location.hash.slice(1);
+        let step = 1, dirty = false, busy = false, uploading = 0;
+        let files = []; // { key, name, state, bad }
+
+        async function ask(action, more) {
+            const response = await fetch('/api/setup', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ token, action, ...more })
+            });
+            const result = await response.json().catch(() => ({}));
+            if (!response.ok || !result.ok) throw Object.assign(new Error(result.message || ''), { friendly: result.message, badLink: result.badLink });
+            return result;
+        }
+
+        // Opening the page
+        function showMessage(title, text, canRetry) {
+            $('messageTitle').textContent = title;
+            $('messageText').textContent = text;
+            $('retry').hidden = !canRetry;
+            $('messageHelp').hidden = false;
+            $('message').hidden = false;
+            $('setup').hidden = true;
+        }
+        const badLink = () => showMessage("This link doesn't work", 'Open the newest link in your Butta sign-up email, or message us and we will help you finish.', false);
+        async function openSetup() {
+            if (!token) return badLink();
+            $('retry').disabled = true;
+            try {
+                const setup = await ask('load');
+                $('business').textContent = setup.business;
+                if (setup.plan === 'paid') $('menuLine').textContent = "We'll add your menu for you, up to 100 items. If it's bigger, we'll give you a price first.";
+                fill(setup.answers);
+                files = setup.files.map(f => ({ key: f.key, name: f.name, state: 'Added' }));
+                drawFiles();
+                $('message').hidden = true;
+                $('setup').hidden = false;
+                if (setup.finished) showDone(); else showStep(1, false);
+            } catch (e) {
+                if (e.badLink) badLink();
+                else showMessage("We couldn't open your setup page", 'Check your connection and try again, or message us on WhatsApp.', true);
+            }
+            $('retry').disabled = false;
+        }
+        $('retry').addEventListener('click', openSetup);
+        window.addEventListener('hashchange', () => location.reload());
+
+        // Answers
+        function fill(answers) {
+            for (const [name, value] of Object.entries(answers || {})) {
+                form.querySelectorAll('[name="' + name + '"]').forEach(field => {
+                    if (field.type === 'checkbox') field.checked = Array.isArray(value) ? value.includes(field.value) : value === true;
+                    else if (field.type === 'radio') field.checked = field.value === value;
+                    else field.value = value || '';
+                });
+            }
+            showPos();
+        }
+        function read(n) {
+            const answers = {};
+            sections[n - 1].querySelectorAll('[name]').forEach(field => {
+                if (field.name === 'menuByWhatsApp') answers[field.name] = field.checked;
+                else if (field.type === 'checkbox') { answers[field.name] = answers[field.name] || []; if (field.checked) answers[field.name].push(field.value); }
+                else if (field.type === 'radio') { if (field.checked) answers[field.name] = field.value; }
+                else answers[field.name] = field.value;
+            });
+            if (n === 4 && answers.hasPos !== 'yes') answers.posName = '';
+            return answers;
+        }
+        const showPos = () => { $('posBox').hidden = !form.querySelector('[name="hasPos"][value="yes"]').checked; };
+        form.addEventListener('input', e => { if (e.target.name) dirty = true; showPos(); });
+        form.addEventListener('change', e => { if (e.target.name) dirty = true; showPos(); });
+
+        // Moving between steps
+        function showStep(n, focus = true) {
+            step = n;
+            $('done').hidden = true;
+            form.hidden = false;
+            sections.forEach((s, i) => { s.hidden = i !== n - 1; });
+            $('count').textContent = 'Step ' + n + ' of 5';
+            [...$('bar').children].forEach((b, i) => b.classList.toggle('on', i < n));
+            markStep(n);
+            $('back').hidden = n === 1;
+            $('skip').hidden = n === 5;
+            $('save').textContent = saveLabel();
+            $('error').hidden = true;
+            if (focus) toTop(sections[n - 1].querySelector('h1'));
+        }
+        const saveLabel = () => step === 5 ? 'Send my details' : 'Save and continue';
+        const markStep = n => $('stepList').querySelectorAll('button').forEach(b => {
+            if (Number(b.dataset.go) === n) b.setAttribute('aria-current', 'step'); else b.removeAttribute('aria-current');
+        });
+        function toTop(heading) {
+            heading.focus({ preventScroll: true });
+            const top = form.parentElement.getBoundingClientRect().top;
+            if (top < 0 || top > innerHeight / 2) window.scrollBy(0, top - 12);
+        }
+        function showDone() {
+            form.hidden = true;
+            $('done').hidden = false;
+            markStep(0);
+            toTop($('doneTitle'));
+        }
+        function setBusy(on) {
+            busy = on;
+            ['save', 'back', 'skip'].forEach(id => { $(id).disabled = on; });
+            $('save').textContent = on ? (step === 5 ? 'Sending...' : 'Saving...') : saveLabel();
+        }
+        function showError(text) { $('error').textContent = text; $('error').hidden = false; }
+
+        // Anything typed is saved before leaving a step, whichever button is used
+        async function leave(next, always) {
+            if (busy) return;
+            const sending = next === 'done';
+            if (sending && uploading) return showError('Your menu files are still uploading. Please wait a moment, then try again.');
+            $('error').hidden = true;
+            if (always || dirty) {
+                setBusy(true);
+                form.inert = true;
+                try {
+                    await ask(sending ? 'finish' : 'save', { step, answers: read(step) });
+                    dirty = false;
+                } catch (e) {
+                    showError(e.friendly || "We couldn't save that. Check your connection and try again.");
+                    return;
+                } finally { setBusy(false); form.inert = false; }
+            }
+            if (sending) showDone(); else showStep(next);
+        }
+        form.addEventListener('submit', e => { e.preventDefault(); leave(step === 5 ? 'done' : step + 1, true); });
+        $('back').addEventListener('click', () => leave(step - 1));
+        $('skip').addEventListener('click', () => leave(step + 1));
+        $('stepList').addEventListener('click', e => {
+            const button = e.target.closest('[data-go]');
+            if (button) leave(Number(button.dataset.go));
+        });
+        $('change').addEventListener('click', () => showStep(1));
+        window.addEventListener('beforeunload', e => { if (dirty || uploading) e.preventDefault(); });
+
+        // Menu files
+        function drawFiles() {
+            $('files').replaceChildren(...files.map(file => {
+                const li = document.createElement('li');
+                li.className = file.bad ? 'bad' : '';
+                const name = document.createElement('span'); name.className = 'file-name'; name.textContent = file.name;
+                const state = document.createElement('span'); state.className = 'file-state'; state.textContent = file.state;
+                li.append(name, state);
+                file.stateBox = state;
+                if (file.key || file.bad) {
+                    const remove = document.createElement('button');
+                    remove.type = 'button'; remove.textContent = 'Remove'; remove.disabled = Boolean(file.removing);
+                    remove.setAttribute('aria-label', 'Remove ' + file.name);
+                    remove.addEventListener('click', () => removeFile(file));
+                    li.append(remove);
+                }
+                return li;
+            }));
+        }
+        async function removeFile(file) {
+            if (file.key) {
+                file.removing = true; file.state = 'Removing...'; drawFiles();
+                try { await ask('remove', { key: file.key }); }
+                catch (e) { file.removing = false; file.state = "We couldn't remove this file. Try again."; drawFiles(); return; }
+            }
+            files = files.filter(f => f !== file);
+            drawFiles();
+        }
+        // Some phones don't say what type a HEIC photo is, so fall back to the file's ending
+        function typeOf(file) {
+            const known = { jpg: 'image/jpeg', jpeg: 'image/jpeg', png: 'image/png', webp: 'image/webp', heic: 'image/heic', heif: 'image/heif', pdf: 'application/pdf' };
+            if (Object.values(known).includes(file.type)) return file.type;
+            return file.type ? '' : known[file.name.split('.').pop().toLowerCase()] || '';
+        }
+        function send(url, blob, type, onProgress) {
+            return new Promise((resolve, reject) => {
+                const x = new XMLHttpRequest();
+                x.open('PUT', url);
+                x.setRequestHeader('Content-Type', type);
+                x.upload.onprogress = e => { if (e.lengthComputable) onProgress(Math.round(e.loaded / e.total * 100)); };
+                x.onload = () => x.status >= 200 && x.status < 300 ? resolve() : reject(new Error('Upload ' + x.status));
+                x.onerror = x.ontimeout = () => reject(new Error('Upload failed'));
+                x.timeout = 300000;
+                x.send(blob);
+            });
+        }
+        let line = Promise.resolve(); // files go up one at a time, which copes better with a weak signal
+        function addFiles(list) {
+            for (const blob of list) {
+                const type = typeOf(blob);
+                const file = { name: blob.name, state: 'Waiting...' };
+                const good = files.filter(f => !f.bad).length;
+                if (!type) file.bad = 'Not added. Please use a photo (JPG, PNG, WebP or HEIC) or a PDF.';
+                else if (blob.size > MAX_BYTES) file.bad = 'Not added. This file is over 10 MB.';
+                else if (!blob.size) file.bad = 'Not added. This file is empty.';
+                else if (good >= MAX_FILES) file.bad = 'Not added. You can add up to 10 files.';
+                if (file.bad) file.state = file.bad;
+                files.push(file);
+                if (file.bad) continue;
+                uploading++;
+                line = line.then(async () => {
+                    try {
+                        file.state = 'Uploading...'; drawFiles();
+                        const place = await ask('upload', { name: blob.name, type, size: blob.size });
+                        await send(place.url, blob, type, done => { file.stateBox.textContent = 'Uploading, ' + done + '%'; });
+                        file.key = place.key; file.state = 'Added';
+                    } catch (e) {
+                        file.bad = true;
+                        file.state = 'Not added. ' + (e.friendly || 'Check your connection, then choose it again.');
+                    }
+                    uploading--;
+                    drawFiles();
+                });
+            }
+            drawFiles();
+        }
+        $('fileInput').addEventListener('change', e => { addFiles([...e.target.files]); e.target.value = ''; });
+        const drop = $('drop');
+        ['dragenter', 'dragover'].forEach(t => drop.addEventListener(t, e => { e.preventDefault(); drop.classList.add('over'); }));
+        ['dragleave', 'drop'].forEach(t => drop.addEventListener(t, e => { e.preventDefault(); drop.classList.remove('over'); }));
+        drop.addEventListener('drop', e => addFiles([...e.dataTransfer.files]));
+
+        openSetup();
+    </script>
+</body>
+</html>

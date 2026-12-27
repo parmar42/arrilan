@@ -472,9 +472,17 @@
                     <div class="done-box" id="done" hidden>
                         <h3 id="doneTitle" tabindex="-1">You're in</h3>
                         <p id="donePlan" style="font-weight:700"></p>
-                        <p>We'll call you within 24 hours, Monday to Saturday, to set up your restaurant. To get a head start, send us your menu now.</p>
-                        <a class="btn" href="https://wa.me/12462352393" target="_blank" rel="noopener">Send us your menu on WhatsApp</a>
-                        <p class="small">We've emailed you a confirmation. Check your spam folder if you don't see it.</p>
+                        <!-- Shown when the server sends back a private setup link -->
+                        <div id="doneSetup" hidden>
+                            <p>Next, tell us about your restaurant and add your menu. It's five short steps, and you can stop and come back.</p>
+                            <a class="btn" id="setupLink" href="/butta">Set up my restaurant</a>
+                            <p class="small">We've emailed you this link too. Check your spam folder if you don't see it. Rather talk it through? We'll call you within 24 hours, Monday to Saturday.</p>
+                        </div>
+                        <div id="doneCall">
+                            <p>We'll call you within 24 hours, Monday to Saturday, to set up your restaurant. To get a head start, send us your menu now.</p>
+                            <a class="btn" href="https://wa.me/12462352393" target="_blank" rel="noopener">Send us your menu on WhatsApp</a>
+                            <p class="small">We've emailed you a confirmation. Check your spam folder if you don't see it.</p>
+                        </div>
                     </div>
                 </div>
             </div>
@@ -623,6 +631,11 @@
                 if (response.ok && result.ok) {
                     sent = true;
                     $('donePlan').textContent = line;
+                    if (typeof result.setup === 'string' && result.setup.startsWith('/butta/setup#')) {
+                        $('setupLink').href = result.setup;
+                        $('doneSetup').hidden = false;
+                        $('doneCall').hidden = true;
+                    }
                     form.hidden = true;
                     $('done').hidden = false;
                     $('doneTitle').focus({ preventScroll: true });
