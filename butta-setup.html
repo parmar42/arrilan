@@ -26,9 +26,11 @@
         [hidden] { display: none !important; }
         :focus-visible { outline: 3px solid var(--navy); outline-offset: 3px; }
         .page { max-width: 1200px; margin: 0 auto; padding: 18px clamp(16px, 4vw, 48px) 64px; }
-        .top { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 4px 24px; margin-bottom: clamp(18px, 3vw, 40px); }
+        .top { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 4px 12px; margin-bottom: clamp(18px, 3vw, 40px); }
         .top img { display: block; height: 40px; width: auto; }
-        .top a { padding: 10px 0; font-weight: 700; text-underline-offset: 4px; }
+        .top .logo { text-decoration: none; }
+        .top .logo span { display: block; margin-top: 7px; font-size: .875rem; font-weight: 700; line-height: 1.2; }
+        .top a { padding: 10px 0; font-size: 1rem; font-weight: 700; text-underline-offset: 4px; }
         .grid { display: grid; gap: 24px 64px; align-items: start; }
         .grid > * { min-width: 0; }
         aside h2 { font-size: 1.625rem; font-weight: 800; line-height: 1.15; letter-spacing: -0.025em; }
@@ -97,7 +99,7 @@
 </head>
 <body>
     <div class="page">
-        <header class="top"><a href="/butta" aria-label="Butta"><img src="/butta_navy.png" alt="Butta" width="119" height="40"></a><a href="https://wa.me/12462352393" target="_blank" rel="noopener">Need help? WhatsApp us</a></header>
+        <header class="top"><a class="logo" href="/butta"><img src="/butta_navy.png" alt="Butta" width="119" height="40"><span>Smooth. Smart. Swift.</span></a><a href="https://wa.me/12462352393" target="_blank" rel="noopener">Need help? WhatsApp us</a></header>
 
         <main class="card" id="message" aria-live="polite">
             <h1 id="messageTitle">Opening your setup page</h1>

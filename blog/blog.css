@@ -214,6 +214,7 @@ ul, ol { padding: 0; list-style: none; }
 .footer-grid a { text-decoration: none; }
 .footer-grid a:hover { text-decoration: underline; text-underline-offset: 4px; }
 .footer-grid p { color: var(--muted); max-width: 22rem; }
+.footer-grid .footer-tag { font-weight: 700; font-size: 1.1rem; color: #000; margin-bottom: 10px; }
 .footer-base { margin-top: 48px; padding-top: 24px; border-top: 1px solid var(--line); color: var(--muted); font-size: 0.92rem; }
 
 @media (prefers-reduced-motion: reduce) { .page-stop { animation: none; } html { scroll-behavior: auto; } .drawer, .scrim { transition: none; } }
