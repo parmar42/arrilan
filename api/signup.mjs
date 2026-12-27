@@ -8,7 +8,7 @@ import {
 const MAX_PER_IP_PER_HOUR = 5;
 const MAX_CONFIRMATIONS_PER_EMAIL_PER_DAY = 2;
 
-// BB$ prices. Keep in step with the prices in butta.html, index.html and terms.html.
+// BB$ prices. Keep in step with the prices in butta.html and terms.html (the homepage also says "from BB$59").
 const PLANS = {
   free: { name: 'Free', monthly: 0, yearly: 0 },
   starter: { name: 'Starter', monthly: 59, yearly: 590 },

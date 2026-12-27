@@ -99,7 +99,7 @@
         .hero-actions { display: flex; flex-wrap: wrap; gap: 16px 24px; align-items: center; }
         .hero picture { display: contents; }
         .hero-photo { margin-top: clamp(40px, 6vw, 72px); width: 100%; height: auto; aspect-ratio: 1920 / 795; max-height: 82vh; object-fit: cover; object-position: 45% 50%; }
-        @media (max-width: 640px) { .hero-photo { aspect-ratio: 4 / 3; object-position: 32% 50%; } }
+        @media (max-width: 640px) { .hero-photo { aspect-ratio: 1250 / 712; object-position: 50% 50%; } }
 
         /* Why section */
         .loss { display: grid; gap: 40px; margin-top: 56px; }
@@ -141,89 +141,21 @@
         .also strong { font-weight: 700; }
 
         /* Butta */
-        .butta { background: var(--butta-cream); scroll-margin-top: var(--header-h); }
-        .butta-head { background: var(--butta-navy); color: #fff; padding: clamp(56px, 8vw, 96px) 0; }
-        .butta-head .wrap { display: grid; gap: 24px; }
-        .butta-logo { height: clamp(64px, 9vw, 104px); width: auto; }
-        .butta-tag { font-size: clamp(1.5rem, 3.4vw, 2.5rem); font-weight: 800; letter-spacing: -0.03em; line-height: 1.1; color: var(--butta-yellow); max-width: 20ch; }
-        .butta-head p:last-child { color: #CBD5E1; max-width: 36rem; font-size: 1.1875rem; }
-        .butta-body { padding: clamp(56px, 8vw, 104px) 0; color: var(--butta-navy); }
-        .butta-h3 { font-size: clamp(1.6rem, 3.2vw, 2.4rem); font-weight: 800; letter-spacing: -0.03em; line-height: 1.1; margin-bottom: 32px; }
-        .included { display: grid; gap: 28px 48px; border-top: 3px solid var(--butta-navy); padding-top: 32px; }
-        .included h4 { font-size: 1.125rem; font-weight: 700; margin-bottom: 4px; }
-        .included p { color: #3C4A5F; }
-        @media (min-width: 700px) { .included { grid-template-columns: 1fr 1fr; } }
-        @media (min-width: 1000px) { .included { grid-template-columns: repeat(4, 1fr); } }
-        .steps-wrap { margin-top: clamp(56px, 8vw, 96px); }
-        .steps { display: grid; gap: 32px; counter-reset: step; }
-        .steps li { counter-increment: step; border-top: 3px solid var(--butta-navy); padding-top: 16px; }
-        .steps li::before { content: counter(step); display: block; font-size: 3.25rem; font-weight: 800; line-height: 1; letter-spacing: -0.04em; margin-bottom: 14px; }
-        .steps h4 { font-size: 1.125rem; font-weight: 700; margin-bottom: 6px; }
-        .steps p { font-size: 0.97rem; color: #3C4A5F; }
-        @media (min-width: 700px) { .steps { grid-template-columns: repeat(2, 1fr); } }
-        @media (min-width: 1100px) { .steps { grid-template-columns: repeat(5, 1fr); gap: 24px; } }
-        .result { margin-top: 48px; background: var(--butta-ink); color: #fff; padding: 28px 32px; font-size: clamp(1.15rem, 2vw, 1.45rem); font-weight: 600; line-height: 1.35; }
-        .result b { color: var(--butta-yellow); font-weight: 800; }
-        .demo { margin-top: 32px; }
-        .btn-butta { background: var(--butta-navy); border-color: var(--butta-navy); color: var(--butta-yellow); }
-        .btn-butta:hover { background: var(--butta-ink); border-color: var(--butta-ink); }
-
-        .pricing { margin-top: clamp(64px, 9vw, 112px); }
-        .toggles { display: flex; flex-wrap: wrap; gap: 16px 40px; margin: 0 0 28px; }
-        .currency { display: flex; align-items: center; gap: 12px; font-weight: 600; }
-        .save-tag { display: inline-block; margin-left: 6px; background: var(--butta-navy); color: var(--butta-yellow); font-size: 0.8rem; font-weight: 700; padding: 2px 8px; }
-        .switch { position: relative; width: 56px; height: 32px; border: 0; border-radius: 16px; background: #9AA6B6; cursor: pointer; padding: 0; transition: background .2s; }
-        .switch[aria-checked="true"] { background: var(--butta-navy); }
-        .switch-knob { position: absolute; top: 4px; left: 4px; width: 24px; height: 24px; border-radius: 50%; background: #fff; transition: transform .2s; }
-        .switch[aria-checked="true"] .switch-knob { transform: translateX(24px); }
-        .plans { display: grid; gap: 20px; }
-        @media (min-width: 640px) { .plans { grid-template-columns: repeat(2, 1fr); } }
-        @media (min-width: 1100px) { .plans { grid-template-columns: repeat(4, 1fr); } }
-        .plan { position: relative; display: flex; flex-direction: column; background: #fff; border: 2px solid var(--butta-navy); padding: 28px 24px; }
-        .plan-featured { background: var(--butta-yellow); }
-        .plan-flag { position: absolute; top: -2px; right: -2px; background: var(--butta-navy); color: var(--butta-yellow); font-weight: 700; font-size: 0.85rem; padding: 4px 12px; }
-        .plan h4 { font-size: 1.375rem; font-weight: 800; letter-spacing: -0.02em; }
-        .plan-price { margin: 14px 0 4px; font-size: 2.75rem; font-weight: 800; letter-spacing: -0.04em; line-height: 1; }
-        .plan-per { display: block; margin-top: 8px; font-size: 0.9rem; font-weight: 500; letter-spacing: 0; line-height: 1.3; }
-        .plan-orders { font-weight: 700; margin-top: 12px; }
-        .plan-fees { margin: 16px 0 22px; padding: 14px 0; border-top: 1px solid var(--butta-navy); border-bottom: 1px solid var(--butta-navy); }
-        .plan-fees dt { font-size: 0.85rem; color: #3C4A5F; }
-        .plan-fees dd { margin: 0 0 10px; font-weight: 700; }
-        .plan-fees dd:last-child { margin-bottom: 0; }
-        .plan-note { font-size: 0.92rem; color: #3C4A5F; margin: -8px 0 20px; }
-        .plan ul { display: grid; gap: 8px; margin-bottom: 28px; font-size: 0.97rem; }
-        .plan li { display: flex; gap: 10px; align-items: baseline; }
-        .plan li::before { content: ""; width: 8px; height: 8px; background: var(--butta-navy); flex: none; }
-        .plan .btn { margin-top: auto; background: var(--butta-navy); border-color: var(--butta-navy); color: #fff; }
-        .plan .btn:hover { background: var(--butta-ink); border-color: var(--butta-ink); }
-        .plan-featured .btn { background: var(--butta-navy); }
-        .pricing-foot { margin-top: 28px; color: #3C4A5F; }
-        .included-all { margin-top: 40px; border-top: 3px solid var(--butta-navy); padding-top: 28px; }
-        .included-all-title { font-size: clamp(1.4rem, 2.6vw, 1.9rem); font-weight: 800; letter-spacing: -0.03em; line-height: 1.1; margin-bottom: 24px; }
-        .inc-grid { display: grid; gap: 28px 40px; }
-        @media (min-width: 700px) { .inc-grid { grid-template-columns: repeat(2, 1fr); } }
-        @media (min-width: 1100px) { .inc-grid { grid-template-columns: repeat(4, 1fr); } }
-        .inc h5 { font-size: 1.1rem; font-weight: 800; margin: 0 0 12px; }
-        .inc ul { display: grid; gap: 10px; }
-        .inc li { display: flex; gap: 10px; align-items: baseline; color: #3C4A5F; }
-        .inc li::before { content: ""; width: 8px; height: 8px; background: var(--butta-navy); flex: none; }
-        .vs { background: #fff; border: 2px solid var(--butta-navy); padding: clamp(20px, 3vw, 32px); margin-bottom: 32px; }
-        .vs-lede { font-size: clamp(1.15rem, 2vw, 1.4rem); font-weight: 700; line-height: 1.35; letter-spacing: -0.015em; max-width: 44rem; }
-        .vs-rows { display: grid; gap: 14px; margin: 24px 0 18px; }
-        .vs-row { display: grid; grid-template-columns: 9.5rem 1fr 6rem; gap: 14px; align-items: center; }
-        .vs-name { font-weight: 700; }
-        .vs-track { height: 14px; background: var(--butta-cream); }
-        .vs-bar { display: block; height: 100%; background: var(--butta-navy); min-width: 6px; }
-        .vs-app .vs-bar { background: #B42318; }
-        .vs-val { font-weight: 800; text-align: right; font-variant-numeric: tabular-nums; }
-        .vs-note { font-size: 0.9rem; color: #3C4A5F; max-width: 44rem; }
-        @media (max-width: 560px) {
-            .vs-row { grid-template-columns: 1fr auto; gap: 6px 12px; }
-            .vs-track { grid-column: 1 / -1; grid-row: 2; }
-        }
-        .plan-day { font-weight: 700; margin-top: 6px; }
-        .plan-year { font-size: 0.9rem; margin-top: 2px; }
-        .plan-vs { margin: -6px 0 20px; font-size: 0.92rem; font-weight: 600; color: var(--butta-navy); }
+        .butta { background: #071A33; color: #fff; scroll-margin-top: var(--header-h); padding: clamp(56px, 8vw, 104px) 0; }
+        .butta-grid { display: grid; grid-template-columns: minmax(0, 1fr); gap: 44px 64px; align-items: center; }
+        @media (min-width: 900px) { .butta-grid { grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr); } }
+        .butta-logo { height: 56px; width: auto; }
+        .butta-h2 { margin-top: 28px; font-size: clamp(2rem, 4vw, 3.1rem); font-weight: 800; letter-spacing: -0.035em; line-height: 1.05; color: var(--butta-yellow); text-wrap: balance; }
+        .butta-points { margin: 28px 0; border-bottom: 1px solid #38496A; }
+        .butta-points li { padding: 14px 0; border-top: 1px solid #38496A; color: #D5DEEA; }
+        .butta-points strong { display: block; color: #fff; }
+        .butta-price { font-weight: 700; margin-bottom: 22px; }
+        .btn-butta { background: var(--butta-deep); border-color: var(--butta-deep); color: var(--butta-navy); }
+        .btn-butta:hover { background: #fff; border-color: #fff; color: var(--butta-navy); }
+        .butta :focus-visible { outline-color: var(--butta-yellow); }
+        .butta figure { margin: 0; }
+        .butta figure img { width: 100%; height: auto; border-radius: 3% / 4.6%; }
+        .butta figcaption { margin-top: 14px; font-size: .95rem; color: #D5DEEA; }
 
         /* BarbadosMenu */
         .bm { display: grid; grid-template-columns: 1fr; scroll-margin-top: var(--header-h); font-family: 'Hanken Grotesk', var(--font); }
@@ -292,71 +224,10 @@
         .footer-grid .footer-tag { font-weight: 700; color: var(--ink); font-size: 1.1rem; }
         .footer-base { margin-top: 48px; padding-top: 24px; border-top: 1px solid var(--line); color: var(--muted); font-size: 0.92rem; }
 
-        /* Signup modal */
-        .signup-modal { display: none; position: fixed; inset: 0; background: rgba(0,0,0,.6); z-index: 10001; padding: 20px; }
-        .signup-modal.active { display: flex; align-items: center; justify-content: center; }
-        .signup-modal-content { background: #fff; width: 100%; max-width: 700px; max-height: 92vh; overflow-y: auto; overscroll-behavior: contain; overflow-x: hidden; -webkit-overflow-scrolling: touch; position: relative; animation: modal-in .2s ease; }
-        .signup-modal { overscroll-behavior: contain; }
-        html.modal-open, html.modal-open body { overflow: hidden; }
-        body.modal-open { position: fixed; left: 0; right: 0; width: 100%; }
-        @keyframes modal-in { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: none; } }
-        .signup-modal-header { padding: 22px 24px 0; position: sticky; top: 0; background: #fff; z-index: 5; }
-        .signup-modal-close { position: absolute; top: 10px; right: 12px; background: none; border: 0; font-size: 2rem; line-height: 1; width: 44px; height: 44px; cursor: pointer; }
-        .progress-bar { display: flex; gap: 8px; padding-right: 44px; padding-bottom: 20px; }
-        .progress-step { flex: 1; height: 4px; background: var(--line); }
-        .progress-step.active { background: var(--blue); }
-        .progress-step.completed { background: var(--ink); }
-        .signup-modal-body { padding: 8px 24px 28px; }
-        .form-step { display: none; }
-        .form-step.active { display: block; }
-        .step-title { font-size: 1.75rem; font-weight: 800; letter-spacing: -0.03em; margin-bottom: 4px; }
-        .step-subtitle { color: var(--muted); margin-bottom: 24px; }
-        .fg { margin-bottom: 20px; }
-        .fg > label, .fg > .fg-label { display: block; font-weight: 700; margin-bottom: 8px; }
-        .fg input[type="text"], .fg input[type="email"], .fg input[type="tel"], .fg input[type="date"], .fg select, .fg textarea { display: block; width: 100%; min-width: 0; max-width: 100%; font: inherit; padding: 12px 14px; border: 2px solid var(--line); border-radius: 0; background: #fff; }
-        /* iPhones give date fields their own width unless their built-in look is turned off */
-        .fg input[type="date"] { -webkit-appearance: none; appearance: none; min-height: 55px; }
-        .fg input[type="date"]::-webkit-date-and-time-value { text-align: left; }
-        .fg input:focus, .fg select:focus, .fg textarea:focus { outline: none; border-color: var(--blue-ink); }
-        .two-col { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
-        .choice-row { display: flex; gap: 24px; margin-top: 8px; }
-        .choice-row label, .whatsapp-toggle, .checkbox-item { display: flex; align-items: center; gap: 8px; font-weight: 400; margin: 0; cursor: pointer; }
-        .whatsapp-toggle { margin-top: 8px; color: var(--muted); font-size: .92rem; }
-        .checkbox-group { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 190px), 1fr)); gap: 12px; margin-top: 8px; }
-        input[type="checkbox"], input[type="radio"] { accent-color: var(--blue-ink); width: 18px; height: 18px; }
-        .plan-selection-cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: 12px; margin-bottom: 24px; }
-        .plan-card { position: relative; border: 2px solid var(--line); padding: 14px; cursor: pointer; display: block; }
-        .plan-card:hover { border-color: var(--blue-ink); }
-        .plan-card.selected { border-color: var(--ink); background: var(--mist); }
-        .plan-card input { position: absolute; top: 12px; right: 12px; }
-        .plan-card-name { font-weight: 700; }
-        .plan-card-price { font-size: 1.4rem; font-weight: 800; letter-spacing: -0.03em; }
-        .plan-card-orders { font-size: .8rem; color: var(--muted); }
-        .plan-summary { background: var(--mist); padding: 20px; margin-bottom: 24px; }
-        .plan-summary-title { font-weight: 700; margin-bottom: 12px; }
-        .plan-summary-details { display: flex; justify-content: space-between; align-items: center; gap: 12px; }
-        .plan-summary-name { font-weight: 800; font-size: 1.15rem; }
-        .plan-summary-orders { font-size: .9rem; color: var(--muted); }
-        .plan-summary-price { font-size: 1.6rem; font-weight: 800; letter-spacing: -0.03em; }
-        .plan-summary-price small { font-size: .85rem; font-weight: 500; }
-        .plan-features-list { margin-top: 12px; color: var(--muted); }
-        .plan-features-list li { padding: 4px 0 4px 22px; position: relative; }
-        .plan-features-list li::before { content: ""; position: absolute; left: 0; top: 0.8em; width: 8px; height: 8px; background: var(--blue); }
-        .terms { display: flex; gap: 12px; align-items: flex-start; cursor: pointer; font-size: .92rem; color: var(--muted); font-weight: 400; }
-        .terms input { margin-top: 2px; flex: none; }
-        .terms a { color: var(--blue-ink); font-weight: 700; }
-        .field-error { color: #B42318; font-size: .92rem; margin-top: 6px; }
-        .field-error[hidden] { display: none; }
-        .form-actions { display: flex; gap: 12px; margin-top: 28px; padding-top: 20px; border-top: 1px solid var(--line); }
-        .form-actions .btn { flex: 1; }
-        .success { text-align: center; padding: 40px 0; }
-        .success h2 { font-size: 2rem; font-weight: 800; letter-spacing: -0.03em; margin-bottom: 12px; }
-        .success p { color: var(--muted); max-width: 26rem; margin: 0 auto 28px; }
-        @media (max-width: 640px) {
-            .signup-modal { padding: 0; }
-            .signup-modal-content { max-height: 100vh; height: 100vh; max-height: 100dvh; height: 100dvh; }
-            .two-col, .checks { grid-template-columns: minmax(0, 1fr); }
-        }
+        /* Keeps the page behind still while the mobile menu is open */
+        html.menu-open, html.menu-open body { overflow: hidden; }
+        body.menu-open { position: fixed; left: 0; right: 0; width: 100%; }
+        @media (max-width: 640px) { .checks { grid-template-columns: minmax(0, 1fr); } }
         @media (prefers-reduced-motion: reduce) {
             html { scroll-behavior: auto; }
             *, *::before, *::after { animation: none !important; transition: none !important; }
@@ -410,13 +281,13 @@
                     <p class="lede">Online ordering, kitchen screens, websites and customer chat for restaurants in Barbados and across the Caribbean.</p>
                     <div class="hero-actions">
                         <a class="btn" href="#contact">Talk to us</a>
-                        <a class="link" href="#butta">See Butta, our ordering system</a>
+                        <a class="link" href="/butta">See Butta, our ordering platform</a>
                     </div>
                 </div>
             </div>
             <picture>
-                <source media="(max-width: 640px)" srcset="butta-hero-m.webp" width="1200" height="900">
-                <img class="hero-photo" src="butta-hero.webp" alt="Butta on a counter tablet, a kitchen screen and a customer's phone, all showing the same order" width="1920" height="795">
+                <source media="(max-width: 640px)" srcset="/butta-screens-m.webp" width="1250" height="712">
+                <img class="hero-photo" src="/butta-screens.webp" alt="Butta on a kitchen screen, a staff tablet and a guest's phone, showing orders, the menu and order tracking" width="1920" height="795">
             </picture>
         </section>
 
@@ -525,157 +396,22 @@
 
         <!-- Butta -->
         <section class="butta" id="butta">
-            <div class="butta-head">
-                <div class="wrap">
-                    <img class="butta-logo" src="butta-gold-smooth-smart-swift.png" alt="Butta">
-                    <p class="butta-tag">The ordering and kitchen system for restaurants</p>
-                    <p>Butta is a ready-made system for food service. Customers order from WhatsApp, Instagram, Facebook or your website, and the order lands on your kitchen screen.</p>
+            <div class="wrap butta-grid">
+                <div>
+                    <img class="butta-logo" src="/butta_gold.png" alt="Butta" width="166" height="56">
+                    <h2 class="butta-h2">Orders from your own menu, straight to your kitchen screen</h2>
+                    <ul class="butta-points">
+                        <li><strong>Easy for guests</strong>They order from your link, a QR code or WhatsApp. No app and no account.</li>
+                        <li><strong>Nothing to retype</strong>Each order lands on your kitchen screen with a sound alert.</li>
+                        <li><strong>Paid the way people pay here</strong>Card, cash, BimPay and 1stPay, with unlimited staff on every plan.</li>
+                    </ul>
+                    <p class="butta-price">Free plan available, paid from BB$59 a month</p>
+                    <a class="btn btn-butta" href="/butta">See Butta</a>
                 </div>
-            </div>
-            <div class="butta-body">
-                <div class="wrap">
-                    <h3 class="butta-h3">What's included</h3>
-                    <div class="included">
-                        <div><h4>Order intake</h4><p>Orders from every channel in one place</p></div>
-                        <div><h4>Menu and platform sync</h4><p>Menu changes appear everywhere at once</p></div>
-                        <div><h4>Customer messages</h4><p>Order confirmations and status updates</p></div>
-                        <div><h4>Live dashboards</h4><p>See open orders, kitchen load and reports</p></div>
-                    </div>
-
-                    <div class="steps-wrap">
-                        <h3 class="butta-h3">How it works</h3>
-                        <ol class="steps">
-                            <li><h4>Customer orders</h4><p>Customers open your digital menu from WhatsApp, Instagram, Facebook or your website, choose and customise items, and send the order.</p></li>
-                            <li><h4>Order is checked</h4><p>Butta checks the order and confirms it with the customer straight away. Nobody on your team retypes it.</p></li>
-                            <li><h4>Kitchen sees it</h4><p>The order appears on the Kitchen Display System, sorted so your team knows what to cook first.</p></li>
-                            <li><h4>Payment and POS</h4><p>Customers pay online or at pickup or delivery. If you have a POS, orders sync to it so nothing is entered twice.</p></li>
-                            <li><h4>Customer updates</h4><p>Customers get WhatsApp updates as the order moves along, so your staff aren't fielding "is it ready?" calls.</p></li>
-                        </ol>
-                        <p class="result"><b>The result:</b> your team cooks and serves, and orders reach the kitchen on their own, at any hour.</p>
-                        <div class="demo"><a class="btn btn-butta" href="video.html">Watch the demo video</a></div>
-                    </div>
-
-                    <div class="pricing">
-                        <h3 class="butta-h3">Simple, transparent pricing</h3>
-                        <div class="toggles">
-                            <div class="currency">
-                                <span>BBD</span>
-                                <button id="currencyToggle" class="switch" role="switch" aria-checked="false" aria-label="Show prices in US dollars"><span class="switch-knob"></span></button>
-                                <span>USD</span>
-                            </div>
-                            <div class="currency">
-                                <span>Monthly</span>
-                                <button id="billingToggle" class="switch" role="switch" aria-checked="false" aria-label="Show yearly billing prices"><span class="switch-knob"></span></button>
-                                <span>Yearly <span class="save-tag">2 months free</span></span>
-                            </div>
-                        </div>
-                        <div class="vs">
-                            <p class="vs-lede">A delivery app keeps about 12% of every order. On Butta you pay one flat monthly fee, and earn some back on every order.</p>
-                            <div class="vs-rows">
-                                <div class="vs-row vs-app"><span class="vs-name">12% delivery app</span><span class="vs-track"><span class="vs-bar" style="width:100%"></span></span><span class="vs-val"><span class="currency-symbol">BB$</span><span class="price-amount" data-bbd="480" data-usd="240">480</span></span></div>
-                                <div class="vs-row"><span class="vs-name">Butta Starter</span><span class="vs-track"><span class="vs-bar" style="width:6%"></span></span><span class="vs-val"><span class="currency-symbol">BB$</span><span class="price-amount" data-bbd="29" data-usd="15">29</span></span></div>
-                                <div class="vs-row"><span class="vs-name">Butta Professional</span><span class="vs-track"><span class="vs-bar" style="width:21.7%"></span></span><span class="vs-val"><span class="currency-symbol">BB$</span><span class="price-amount" data-bbd="104" data-usd="52">104</span></span></div>
-                                <div class="vs-row"><span class="vs-name">Butta Premium</span><span class="vs-track"><span class="vs-bar" style="width:39.4%"></span></span><span class="vs-val"><span class="currency-symbol">BB$</span><span class="price-amount" data-bbd="189" data-usd="95">189</span></span></div>
-                            </div>
-                            <p class="vs-note">What a restaurant pays in a month for 100 orders at an average of <span class="currency-symbol">BB$</span><span class="price-amount" data-bbd="40" data-usd="20">40</span>. Butta figures are the monthly fee minus what you earn back. The delivery app figure assumes it keeps 12% of each order. Butta figures use monthly billing. Your numbers will vary.</p>
-                        </div>
-                        <div class="plans" id="trial">
-                            <div class="plan pricing-card">
-                                <h4>Free</h4>
-                                <p class="plan-price"><span class="currency-symbol">BB$</span><span class="price-amount" data-bbd="0" data-usd="0">0</span> <span class="plan-per">/month per location</span></p>
-                                <p class="plan-orders">Up to 50 orders a month, unlimited staff</p>
-                                <dl class="plan-fees">
-                                    <dt>Customer pays</dt><dd><span class="currency-symbol">BB$</span><span class="price-amount" data-bbd="1.75" data-usd="0.88">1.75</span> per order</dd>
-                                    <dt>You earn back</dt><dd><span class="currency-symbol">BB$</span><span class="price-amount" data-bbd="0.30" data-usd="0.15">0.30</span> per order</dd>
-                                </dl>
-                                <ul><li>Guest ordering page, no app needed</li><li>Kitchen display screen</li><li>Live order tracking for guests</li><li>WhatsApp order updates</li><li>Card, cash, BimPay and 1stPay</li></ul>
-                                <p class="plan-note">Free for as long as you like. Your menu shows &ldquo;Powered by Butta&rdquo;. Upgrade any time.</p>
-                                <a href="#signup" class="btn" data-plan="free">Start free</a>
-                            </div>
-                            <div class="plan pricing-card">
-                                <h4>Starter</h4>
-                                <p class="plan-price"><span class="currency-symbol">BB$</span><span class="price-amount" data-bbd="59" data-usd="30" data-bbd-y="49" data-usd-y="25">59</span> <span class="plan-per" data-m="/month per location" data-y="/month per location, billed yearly">/month per location</span></p>
-                                <p class="plan-day">About <span class="currency-symbol">BB$</span><span class="price-amount" data-bbd="2" data-usd="1" data-bbd-y="1.65" data-usd-y="0.85">2</span> a day</p>
-                                <p class="plan-year" hidden><span class="currency-symbol">BB$</span><span class="price-amount" data-bbd="590" data-usd="300">590</span> paid once a year</p>
-                                <p class="plan-orders">Unlimited orders and staff</p>
-                                <dl class="plan-fees">
-                                    <dt>Customer pays</dt><dd><span class="currency-symbol">BB$</span><span class="price-amount" data-bbd="1.75" data-usd="0.88">1.75</span> per order</dd>
-                                    <dt>You earn back</dt><dd><span class="currency-symbol">BB$</span><span class="price-amount" data-bbd="0.30" data-usd="0.15">0.30</span> per order</dd>
-                                </dl>
-                                <ul><li>Guest ordering page, no app needed</li><li>Kitchen display screen</li><li>Live order tracking for guests</li><li>WhatsApp order updates</li><li>Card, cash, BimPay and 1stPay</li></ul>
-                                <p class="plan-vs">Costs less than a 12% delivery app from about 12 orders a month.</p>
-                                <a href="#signup" class="btn" data-plan="starter">Get started</a>
-                            </div>
-                            <div class="plan plan-featured pricing-card">
-                                <span class="plan-flag">Most popular</span>
-                                <h4>Professional</h4>
-                                <p class="plan-price"><span class="currency-symbol">BB$</span><span class="price-amount" data-bbd="149" data-usd="75" data-bbd-y="124" data-usd-y="62.50">149</span> <span class="plan-per" data-m="/month per location" data-y="/month per location, billed yearly">/month per location</span></p>
-                                <p class="plan-day">About <span class="currency-symbol">BB$</span><span class="price-amount" data-bbd="5" data-usd="2.50" data-bbd-y="4.15" data-usd-y="2.10">5</span> a day</p>
-                                <p class="plan-year" hidden><span class="currency-symbol">BB$</span><span class="price-amount" data-bbd="1,490" data-usd="750">1,490</span> paid once a year</p>
-                                <p class="plan-orders">Unlimited orders and staff</p>
-                                <dl class="plan-fees">
-                                    <dt>Customer pays</dt><dd><span class="currency-symbol">BB$</span><span class="price-amount" data-bbd="1.75" data-usd="0.88">1.75</span> per order</dd>
-                                    <dt>You earn back</dt><dd><span class="currency-symbol">BB$</span><span class="price-amount" data-bbd="0.45" data-usd="0.23">0.45</span> per order</dd>
-                                </dl>
-                                <ul><li>Everything in Starter</li><li>Staff tablet for walk-ins and phone orders</li><li>Dine-in tables and bar tabs</li><li>Bills, tips and WhatsApp receipts</li><li>Manager PIN for voids and discounts</li><li>Audit trail of who approved what</li><li>Sales reports by payment and order type</li><li>Premium digital menu</li></ul>
-                                <p class="plan-vs">Costs less than a 12% delivery app from about 29 orders a month.</p>
-                                <a href="#signup" class="btn" data-plan="professional">Get started</a>
-                            </div>
-                            <div class="plan pricing-card">
-                                <h4>Premium</h4>
-                                <p class="plan-price"><span class="currency-symbol">BB$</span><span class="price-amount" data-bbd="249" data-usd="125" data-bbd-y="207" data-usd-y="104">249</span> <span class="plan-per" data-m="/month per location" data-y="/month per location, billed yearly">/month per location</span></p>
-                                <p class="plan-day">About <span class="currency-symbol">BB$</span><span class="price-amount" data-bbd="8.30" data-usd="4.15" data-bbd-y="6.90" data-usd-y="3.50">8.30</span> a day</p>
-                                <p class="plan-year" hidden><span class="currency-symbol">BB$</span><span class="price-amount" data-bbd="2,490" data-usd="1,250">2,490</span> paid once a year</p>
-                                <p class="plan-orders">Unlimited orders and staff</p>
-                                <dl class="plan-fees">
-                                    <dt>Customer pays</dt><dd><span class="currency-symbol">BB$</span><span class="price-amount" data-bbd="1.75" data-usd="0.88">1.75</span> per order</dd>
-                                    <dt>You earn back</dt><dd><span class="currency-symbol">BB$</span><span class="price-amount" data-bbd="0.60" data-usd="0.30">0.60</span> per order</dd>
-                                </dl>
-                                <ul><li>Everything in Professional</li><li>Multi-station kitchen screens</li><li>Priority support</li><li>Custom integrations</li></ul>
-                                <p class="plan-vs">Costs less than a 12% delivery app from about 47 orders a month.</p>
-                                <a href="#signup" class="btn" data-plan="premium">Get started</a>
-                            </div>
-                        </div>
-                        <div class="included-all">
-                            <h4 class="included-all-title">Every plan includes</h4>
-                            <div class="inc-grid">
-                                <div class="inc">
-                                    <h5>For your guests</h5>
-                                    <ul>
-                                        <li>Order from a link, QR code or WhatsApp. No app, no account.</li>
-                                        <li>Choose options and add notes for the kitchen.</li>
-                                        <li>Follow the order live, from received to ready.</li>
-                                    </ul>
-                                </div>
-                                <div class="inc">
-                                    <h5>For your kitchen</h5>
-                                    <ul>
-                                        <li>New orders land on screen with a sound alert.</li>
-                                        <li>Card orders only appear once they're paid, so you never cook food nobody paid for.</li>
-                                        <li>One tap marks an order preparing or ready, and the guest sees it at once.</li>
-                                    </ul>
-                                </div>
-                                <div class="inc">
-                                    <h5>For your money</h5>
-                                    <ul>
-                                        <li>Take card, cash, card slip, BimPay and 1stPay, with tips recorded.</li>
-                                        <li>Prices are set on our server, so no one can change them at checkout.</li>
-                                        <li>A double tap or a weak signal never creates two orders.</li>
-                                    </ul>
-                                </div>
-                                <div class="inc">
-                                    <h5>For your menu</h5>
-                                    <ul>
-                                        <li>Mark a dish sold out and it disappears everywhere at once.</li>
-                                        <li>Sizes, extras and options for each item.</li>
-                                        <li>Change prices, photos and descriptions yourself, no developer needed.</li>
-                                    </ul>
-                                </div>
-                            </div>
-                        </div>
-                        <p class="pricing-foot">Customers pay a small convenience fee on each order. You get part of it back every month. Every plan includes unlimited staff accounts with no per-user fees, secure hosting and email support, and no long-term contracts. Yearly billing gives you 12 months for the price of 10. Order counts assume a BB$40 (US$20) average order on monthly billing.</p>
-                    </div>
-                </div>
+                <figure>
+                    <img src="/butta-tablet.webp" alt="Butta's staff tablet with menu items on the left and a new walk-in order on the right" width="790" height="516" loading="lazy">
+                    <figcaption>The staff tablet, on Professional and Premium plans.</figcaption>
+                </figure>
             </div>
         </section>
 
@@ -736,7 +472,6 @@
                     <div class="contact-side">
                         <h2 class="h2">Tell us what you need</h2>
                         <p class="lede">Share a few details and we'll reply by email. The first conversation is free.</p>
-                        <!-- TODO: confirm the WhatsApp number below before launch -->
                         <a class="link" href="https://wa.me/12462352393" target="_blank" rel="noopener">Or message us on WhatsApp</a>
                     </div>
                     <form action="https://api.web3forms.com/submit" method="POST" class="form">
@@ -827,95 +562,6 @@
         </div>
     </footer>
 
-    <!-- Signup Modal -->
-    <div class="signup-modal" id="signupModal" role="dialog" aria-modal="true" aria-label="Butta sign up">
-        <div class="signup-modal-content">
-            <div class="signup-modal-header">
-                <button class="signup-modal-close" id="closeSignupModal" aria-label="Close">&times;</button>
-                <div class="progress-bar"><div class="progress-step active" data-step="1"></div><div class="progress-step" data-step="2"></div><div class="progress-step" data-step="3"></div></div>
-            </div>
-            <div class="signup-modal-body">
-                <form id="signupForm">
-                    <!-- Step 1 -->
-                    <div style="position:absolute;left:-9999px" aria-hidden="true"><label>Leave this empty <input type="text" name="bt_check" tabindex="-1" autocomplete="off"></label></div>
-                    <div class="form-step active" data-step="1">
-                        <h2 class="step-title">Business information</h2>
-                        <p class="step-subtitle">Tell us about your restaurant</p>
-                        <div class="fg"><label for="businessName">Restaurant or business name *</label><input type="text" id="businessName" name="businessName" required></div>
-                        <div class="fg"><label for="contactName">Contact person *</label><input type="text" id="contactName" name="contactName" required></div>
-                        <div class="fg"><label for="signupEmail">Email address *</label><input type="email" id="signupEmail" name="email" required></div>
-                        <div class="fg">
-                            <label for="phone">Phone number *</label>
-                            <input type="tel" id="phone" name="phone" required>
-                            <label class="whatsapp-toggle"><input type="checkbox" id="isWhatsApp" name="isWhatsApp"><span>This is my WhatsApp number</span></label>
-                        </div>
-                        <div class="fg"><label for="address">Business address *</label><input type="text" id="address" name="address" placeholder="Street address" required></div>
-                        <div class="two-col">
-                            <div class="fg"><label for="city">City *</label><input type="text" id="city" name="city" required></div>
-                            <div class="fg"><label for="country">Country *</label><select id="country" name="country" required><option value="">Select country</option><option value="BB">Barbados</option><option value="TT">Trinidad &amp; Tobago</option><option value="JM">Jamaica</option><option value="GD">Grenada</option><option value="LC">Saint Lucia</option><option value="VC">Saint Vincent</option><option value="AG">Antigua &amp; Barbuda</option><option value="DM">Dominica</option><option value="KN">Saint Kitts &amp; Nevis</option><option value="other">Other</option></select></div>
-                        </div>
-                        <div class="fg"><label for="cuisineType">Cuisine type</label><select id="cuisineType" name="cuisineType"><option value="">Select cuisine type</option><option value="caribbean">Caribbean</option><option value="chinese">Chinese</option><option value="italian">Italian</option><option value="fast-food">Fast food</option><option value="seafood">Seafood</option><option value="bakery">Bakery or cafe</option><option value="fusion">Fusion</option><option value="other">Other</option></select></div>
-                        <div class="form-actions"><button type="button" class="btn" id="nextStep1">Next: choose a plan</button></div>
-                    </div>
-
-                    <!-- Step 2 -->
-                    <div class="form-step" data-step="2">
-                        <h2 class="step-title">Choose your plan</h2>
-                        <p class="step-subtitle">Start free and upgrade any time</p>
-                        <div class="plan-selection-cards">
-                            <label class="plan-card" for="planFree"><input type="radio" id="planFree" name="selectedPlan" value="free" data-price="0"><div class="plan-card-name">Free</div><div class="plan-card-price">BB$0</div><div class="plan-card-orders">Up to 50 orders a month</div></label>
-                            <label class="plan-card" for="planStarter"><input type="radio" id="planStarter" name="selectedPlan" value="starter" data-price="59"><div class="plan-card-name">Starter</div><div class="plan-card-price">BB$59</div><div class="plan-card-orders">Unlimited orders</div></label>
-                            <label class="plan-card" for="planPro"><input type="radio" id="planPro" name="selectedPlan" value="professional" data-price="149"><div class="plan-card-name">Professional</div><div class="plan-card-price">BB$149</div><div class="plan-card-orders">Unlimited orders</div></label>
-                            <label class="plan-card" for="planPremium"><input type="radio" id="planPremium" name="selectedPlan" value="premium" data-price="249"><div class="plan-card-name">Premium</div><div class="plan-card-price">BB$249</div><div class="plan-card-orders">Unlimited orders</div></label>
-                        </div>
-                        <div class="fg"><span class="fg-label">Billing</span><div class="choice-row"><label><input type="radio" name="billing" value="monthly" id="billingMonthly" checked><span>Monthly</span></label><label><input type="radio" name="billing" value="yearly" id="billingYearly"><span>Yearly (2 months free)</span></label></div></div>
-                        <div class="fg"><label for="orderVolume">Expected monthly order volume</label><select id="orderVolume" name="orderVolume"><option value="">Select volume</option><option value="&lt;100">Fewer than 100</option><option value="100-500">100 to 500</option><option value="500-1500">500 to 1,500</option><option value="1500+">1,500 or more</option></select></div>
-                        <div class="fg"><label for="additionalNotes">Additional notes (optional)</label><textarea id="additionalNotes" name="additionalNotes" rows="3" placeholder="Any specific requirements or questions?"></textarea></div>
-                        <div class="form-actions"><button type="button" class="btn btn-line" id="prevStep2">Back</button><button type="button" class="btn" id="nextStep2">Next: setup details</button></div>
-                    </div>
-
-                    <!-- Step 3 -->
-                    <div class="form-step" data-step="3">
-                        <h2 class="step-title">Setup details</h2>
-                        <p class="step-subtitle">Help us prepare your system</p>
-                        <div class="fg"><span class="fg-label">Do you currently accept online orders?</span><div class="choice-row"><label><input type="radio" name="acceptsOnlineOrders" value="yes"><span>Yes</span></label><label><input type="radio" name="acceptsOnlineOrders" value="no"><span>No</span></label></div></div>
-                        <div class="fg">
-                            <span class="fg-label">Current ordering methods (check all that apply)</span>
-                            <div class="checkbox-group"><label class="checkbox-item"><input type="checkbox" name="orderingMethods[]" value="whatsapp"><span>WhatsApp</span></label><label class="checkbox-item"><input type="checkbox" name="orderingMethods[]" value="phone"><span>Phone calls</span></label><label class="checkbox-item"><input type="checkbox" name="orderingMethods[]" value="walkin"><span>Walk-in only</span></label><label class="checkbox-item"><input type="checkbox" name="orderingMethods[]" value="instagram"><span>Instagram DM</span></label><label class="checkbox-item"><input type="checkbox" name="orderingMethods[]" value="delivery-platform"><span>Delivery platform</span></label><label class="checkbox-item"><input type="checkbox" name="orderingMethods[]" value="other"><span>Other</span></label></div>
-                        </div>
-                        <div class="fg"><span class="fg-label">Do you have an existing POS system?</span><div class="choice-row"><label><input type="radio" name="hasPos" value="yes" id="hasPosYes"><span>Yes</span></label><label><input type="radio" name="hasPos" value="no" id="hasPosNo"><span>No</span></label></div></div>
-                        <div class="fg" id="posSystemName" style="display: none;"><label for="posName">POS system name</label><input type="text" id="posName" name="posName" placeholder="e.g. Square, Toast, Clover"></div>
-                        <div class="fg"><label for="setupDate">Preferred setup date</label><input type="date" id="setupDate" name="setupDate"></div>
-                        <div class="fg"><label for="callTime">Best time for an onboarding call</label><select id="callTime" name="callTime"><option value="">Select time</option><option value="morning">Morning (9am to 12pm)</option><option value="afternoon">Afternoon (12pm to 4pm)</option><option value="evening">Evening (4pm to 7pm)</option></select></div>
-                        <div class="plan-summary">
-                            <div class="plan-summary-title">Your selected plan</div>
-                            <div class="plan-summary-details">
-                                <div><div id="summaryPlanName" class="plan-summary-name">Free</div><div id="summaryOrderLimit" class="plan-summary-orders">Up to 50 orders a month</div></div>
-                                <div id="summaryPrice" class="plan-summary-price">BB$0<small>/mo</small></div>
-                            </div>
-                            <ul class="plan-features-list" id="summaryFeatures">
-                                <li>Guest ordering page, no app needed</li>
-                                <li>Kitchen display screen</li>
-                                <li>Live order tracking for guests</li>
-                                <li>WhatsApp order updates</li>
-                                <li>Card, cash, BimPay and 1stPay</li>
-                            </ul>
-                        </div>
-                        <div class="fg" id="termsFormGroup">
-                            <label class="terms">
-                                <input type="checkbox" name="agreeTerms" id="agreeTerms" aria-required="true">
-                                <span>I agree to the <a href="terms.html" target="_blank">Terms of Service</a> and <a href="privacy.html" target="_blank">Privacy Policy</a></span>
-                            </label>
-                            <p id="termsError" class="field-error" hidden>Tick the box to agree to the terms before you continue.</p>
-                        </div>
-                        <p id="submitError" class="field-error" hidden>We couldn't send your sign-up. Check your connection and try again, or message us on WhatsApp.</p>
-                        <div class="form-actions"><button type="button" class="btn btn-line" id="prevStep3">Back</button><button type="submit" class="btn" id="submitForm">Complete sign up</button></div>
-                    </div>
-                </form>
-            </div>
-        </div>
-    </div>
-
     <script>
         // Mobile menu
         const mobileMenuBtn = document.getElementById('mobile-menu-btn');
@@ -940,34 +586,6 @@
         mobileMenu.querySelectorAll('a').forEach(a => a.addEventListener('click', closeMobileMenu));
         window.addEventListener('resize', () => { if (window.innerWidth >= 900) closeMobileMenu(); });
 
-        // Currency and billing toggles
-        const toggle = document.getElementById('currencyToggle');
-        const billingToggle = document.getElementById('billingToggle');
-        let isUSD = false;
-        let isYearly = false;
-        function renderPrices() {
-            document.querySelectorAll('.currency-symbol').forEach(s => { s.textContent = isUSD ? '$' : 'BB$'; });
-            document.querySelectorAll('.price-amount').forEach(a => {
-                const cur = isUSD ? 'usd' : 'bbd';
-                const y = isYearly ? a.getAttribute('data-' + cur + '-y') : null;
-                a.textContent = y || a.getAttribute('data-' + cur);
-            });
-            document.querySelectorAll('.plan-per[data-m]').forEach(p => { p.textContent = isYearly ? p.dataset.y : p.dataset.m; });
-            document.querySelectorAll('.plan-year').forEach(p => { p.hidden = !isYearly; });
-            const billingField = document.getElementById('billingYearly');
-            if (billingField) { (isYearly ? billingField : document.getElementById('billingMonthly')).checked = true; updatePlanSummary(); }
-        }
-        toggle.addEventListener('click', function () {
-            isUSD = !isUSD;
-            toggle.setAttribute('aria-checked', String(isUSD));
-            renderPrices();
-        });
-        billingToggle.addEventListener('click', function () {
-            isYearly = !isYearly;
-            billingToggle.setAttribute('aria-checked', String(isYearly));
-            renderPrices();
-        });
-
         // Chat widget: load on first interaction, or after 3 seconds
         let botLoaded = false;
         function loadBot() {
@@ -984,188 +602,25 @@
         window.addEventListener('touchstart', loadBot, { once: true });
         setTimeout(loadBot, 3000);
 
-        // Signup modal
-        const signupModal = document.getElementById('signupModal');
-        const closeSignupModal = document.getElementById('closeSignupModal');
-        const signupForm = document.getElementById('signupForm');
-        let currentStep = 1;
-
+        // Page scroll lock for the mobile menu
         let lockedScrollY = 0;
         function lockPageScroll() {
             lockedScrollY = window.scrollY || window.pageYOffset;
-            document.documentElement.classList.add('modal-open');
-            document.body.classList.add('modal-open');
+            document.documentElement.classList.add('menu-open');
+            document.body.classList.add('menu-open');
             document.body.style.top = '-' + lockedScrollY + 'px';
         }
         function unlockPageScroll() {
-            if (!document.body.classList.contains('modal-open')) return;
-            document.documentElement.classList.remove('modal-open');
-            document.body.classList.remove('modal-open');
+            if (!document.body.classList.contains('menu-open')) return;
+            document.documentElement.classList.remove('menu-open');
+            document.body.classList.remove('menu-open');
             document.body.style.top = '';
             document.documentElement.style.scrollBehavior = 'auto';
             window.scrollTo(0, lockedScrollY);
             document.documentElement.style.scrollBehavior = '';
         }
 
-        function openSignupModal(plan) {
-            signupModal.classList.add('active');
-            lockPageScroll();
-            const planIdMap = { free: 'planFree', starter: 'planStarter', professional: 'planPro', premium: 'planPremium' };
-            const planRadio = document.getElementById(planIdMap[plan || 'free']);
-            if (planRadio) { planRadio.checked = true; updatePlanCardSelection(); }
-            goToStep(1);
-        }
-        function closeModal() {
-            if (!signupModal.classList.contains('active')) return;
-            signupModal.classList.remove('active');
-            unlockPageScroll();
-        }
-        closeSignupModal.addEventListener('click', closeModal);
-        // Clicking or dragging outside the form does nothing: only the X or Esc closes it.
-        document.addEventListener('keydown', e => {
-            if (e.key !== 'Escape') return;
-            if (signupModal.classList.contains('active')) closeModal();
-            else closeMobileMenu();
-        });
-
-        document.querySelectorAll('a[href="#signup"]').forEach(button => {
-            button.addEventListener('click', function (e) {
-                e.preventDefault();
-                openSignupModal(button.dataset.plan);
-            });
-        });
-
-        function goToStep(step) {
-            currentStep = step;
-            document.querySelectorAll('.form-step').forEach(s => s.classList.remove('active'));
-            document.querySelector('.form-step[data-step="' + step + '"]').classList.add('active');
-            document.querySelectorAll('.progress-step').forEach((bar, index) => {
-                bar.classList.remove('active', 'completed');
-                if (index + 1 < step) bar.classList.add('completed');
-                else if (index + 1 === step) bar.classList.add('active');
-            });
-            document.querySelector('.signup-modal-content').scrollTop = 0;
-        }
-
-        document.getElementById('nextStep1').addEventListener('click', function () { if (validateStep(1)) goToStep(2); });
-        document.getElementById('nextStep2').addEventListener('click', function () { goToStep(3); updatePlanSummary(); });
-        document.getElementById('prevStep2').addEventListener('click', () => goToStep(1));
-        document.getElementById('prevStep3').addEventListener('click', () => goToStep(2));
-
-        function validateStep(step) {
-            const stepElement = document.querySelector('.form-step[data-step="' + step + '"]');
-            const requiredFields = stepElement.querySelectorAll('[required]');
-            for (const field of requiredFields) {
-                if (!field.checkValidity()) {
-                    field.reportValidity();
-                    field.style.borderColor = '#B42318';
-                    setTimeout(() => field.style.borderColor = '', 2000);
-                    return false;
-                }
-            }
-            return true;
-        }
-
-        document.querySelectorAll('.plan-card').forEach(card => {
-            card.addEventListener('click', function () {
-                const radio = this.querySelector('input[type="radio"]');
-                radio.checked = true;
-                updatePlanCardSelection();
-            });
-        });
-
-        function updatePlanCardSelection() {
-            document.querySelectorAll('.plan-card').forEach(card => card.classList.remove('selected'));
-            const selectedRadio = document.querySelector('input[name="selectedPlan"]:checked');
-            if (selectedRadio) selectedRadio.closest('.plan-card').classList.add('selected');
-        }
-
-        const agreeTermsCheckbox = document.getElementById('agreeTerms');
-        agreeTermsCheckbox.addEventListener('change', function () {
-            if (this.checked) document.getElementById('termsError').hidden = true;
-        });
-
-        function updatePlanSummary() {
-            const selectedPlan = document.querySelector('input[name="selectedPlan"]:checked');
-            if (!selectedPlan) return;
-            const planData = {
-                free: { name: 'Free', price: 'BB$0', yearly: 'BB$0', orders: 'Up to 50 orders a month. You earn back BB$0.30 per order.', features: ['Guest ordering page, no app needed', 'Kitchen display screen', 'Live order tracking for guests', 'WhatsApp order updates', 'Card, cash, BimPay and 1stPay'] },
-                starter: { name: 'Starter', price: 'BB$59', yearly: 'BB$590', orders: 'Unlimited orders. You earn back BB$0.30 per order.', features: ['Guest ordering page, no app needed', 'Kitchen display screen', 'Live order tracking for guests', 'WhatsApp order updates', 'Card, cash, BimPay and 1stPay'] },
-                professional: { name: 'Professional', price: 'BB$149', yearly: 'BB$1,490', orders: 'Unlimited orders. You earn back BB$0.45 per order.', features: ['Everything in Starter', 'Staff tablet for walk-ins and phone orders', 'Dine-in tables and bar tabs', 'Bills, tips and WhatsApp receipts', 'Manager PIN for voids and discounts', 'Audit trail of who approved what', 'Sales reports by payment and order type', 'Premium digital menu'] },
-                premium: { name: 'Premium', price: 'BB$249', yearly: 'BB$2,490', orders: 'Unlimited orders. You earn back BB$0.60 per order.', features: ['Everything in Professional', 'Multi-station kitchen screens', 'Priority support', 'Custom integrations'] }
-            };
-            const plan = planData[selectedPlan.value];
-            document.getElementById('summaryPlanName').textContent = plan.name;
-            const yearlyBilling = document.getElementById('billingYearly') && document.getElementById('billingYearly').checked && selectedPlan.value !== 'free';
-            document.getElementById('summaryPrice').innerHTML = yearlyBilling ? plan.yearly + '<small>/yr</small>' : plan.price + '<small>/mo</small>';
-            document.getElementById('summaryOrderLimit').textContent = plan.orders;
-            document.getElementById('summaryFeatures').innerHTML = plan.features.map(f => '<li>' + f + '</li>').join('');
-        }
-
-        document.querySelectorAll('input[name="billing"]').forEach(r => r.addEventListener('change', updatePlanSummary));
-
-        document.querySelectorAll('input[name="hasPos"]').forEach(radio => {
-            radio.addEventListener('change', function () {
-                document.getElementById('posSystemName').style.display = this.value === 'yes' ? 'block' : 'none';
-            });
-        });
-
-        const signupId = crypto.randomUUID ? crypto.randomUUID() : '';
-        const submitErrorText = document.getElementById('submitError').textContent;
-
-        signupForm.addEventListener('submit', async function (e) {
-            e.preventDefault();
-            const termsCheckbox = document.getElementById('agreeTerms');
-            const termsError = document.getElementById('termsError');
-            const submitError = document.getElementById('submitError');
-            submitError.hidden = true;
-            submitError.textContent = submitErrorText;
-
-            if (!termsCheckbox.checked) {
-                termsError.hidden = false;
-                termsCheckbox.focus();
-                return;
-            }
-
-            const submitBtn = document.getElementById('submitForm');
-            submitBtn.disabled = true;
-            submitBtn.textContent = 'Sending...';
-
-            const formData = new FormData(signupForm);
-            const data = Object.fromEntries(formData.entries());
-            delete data['orderingMethods[]'];
-            data.orderingMethods = formData.getAll('orderingMethods[]');
-            data.signupId = signupId;
-            const selectedPlan = document.querySelector('input[name="selectedPlan"]:checked');
-            data.selectedPlan = selectedPlan ? selectedPlan.value : 'free';
-            data.billing = (document.getElementById('billingYearly').checked && data.selectedPlan !== 'free') ? 'yearly' : 'monthly';
-
-            try {
-                const response = await fetch('/api/signup', {
-                    method: 'POST',
-                    headers: { 'Content-Type': 'application/json' },
-                    body: JSON.stringify(data)
-                });
-                const result = await response.json().catch(() => ({}));
-                if (response.ok && result.ok) { showSuccessStep(); }
-                else {
-                    if (result.message) submitError.textContent = result.message;
-                    throw new Error('Submission failed');
-                }
-            } catch (error) {
-                console.error('Submission Error:', error);
-                submitError.hidden = false;
-                submitBtn.disabled = false;
-                submitBtn.textContent = 'Complete sign up';
-            }
-        });
-
-        function showSuccessStep() {
-            document.querySelectorAll('.progress-step').forEach(bar => { bar.classList.remove('active'); bar.classList.add('completed'); });
-            document.querySelector('.signup-modal-body').innerHTML =
-                '<div class="success"><h2>Thank you</h2><p>Your sign-up has been received. We\'ll contact you within 24 hours to complete your setup.</p><button type="button" class="btn" onclick="closeModal(); location.reload();">Done</button></div>';
-            document.querySelector('.signup-modal-content').scrollTop = 0;
-        }
+        document.addEventListener('keydown', e => { if (e.key === 'Escape') closeMobileMenu(); });
     </script>
     <script defer src="/_vercel/insights/script.js"></script>
 </body>
