@@ -64,7 +64,7 @@
         .wrap { max-width: 1200px; margin: 0 auto; padding-left: var(--pad); padding-right: var(--pad); }
         .band { padding-top: var(--band); padding-bottom: var(--band); }
         h2 { font-size: clamp(2.1rem, 4.2vw, 3.5rem); font-weight: 800; line-height: 1.04; letter-spacing: -0.035em; text-wrap: balance; }
-        .btn { display: inline-block; background: var(--butta-navy); color: #fff; font-weight: 700; font-size: 1.1875rem; line-height: 1.3; padding: 17px 34px; border: 0; text-align: center; text-decoration: none; cursor: pointer; }
+        .btn { display: inline-block; background: var(--butta-navy); color: #fff; font-weight: 700; font-size: 1.1875rem; line-height: 1.3; padding: 17px 34px; border: 0; border-radius: 12px; text-align: center; text-decoration: none; cursor: pointer; }
         .btn:hover { background: var(--butta-ink); }
         .btn:disabled { opacity: .65; cursor: default; }
         .text-link { font-weight: 700; text-underline-offset: 5px; text-decoration-thickness: 2px; padding: 10px 0; display: inline-block; }
@@ -155,10 +155,10 @@
         .how-grid { margin-top: 44px; display: grid; gap: 40px 64px; align-items: start; }
         .how-grid > * { min-width: 0; }
         @media (min-width: 900px) { .how-grid { grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr); } }
-        .player { position: relative; background: var(--butta-navy); aspect-ratio: 16 / 9; }
+        .player { position: relative; background: var(--butta-navy); aspect-ratio: 16 / 9; border-radius: 20px; overflow: hidden; }
         .player button { position: absolute; inset: 0; width: 100%; height: 100%; padding: 0; border: 0; background: none; cursor: pointer; }
         .player img, .player video { width: 100%; height: 100%; object-fit: contain; }
-        .play-label { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); background: var(--butta-deep); color: var(--butta-navy); font-weight: 700; font-size: 1.0625rem; padding: 13px 24px; white-space: nowrap; }
+        .play-label { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); background: var(--butta-deep); color: var(--butta-navy); font-weight: 700; font-size: 1.0625rem; padding: 13px 24px; border-radius: 12px; white-space: nowrap; }
         .player button:hover .play-label { background: var(--butta-yellow); }
         @media (max-width: 640px) { .player { aspect-ratio: 9 / 16; width: 100%; max-width: 340px; margin: 0 auto; } }
         .flow li { padding: 22px 0; border-top: 2px solid var(--butta-navy); }
@@ -176,35 +176,66 @@
 
         /* Pricing */
         .cream { background: var(--butta-cream); }
-        .free-plan { margin-top: 44px; background: var(--butta-deep); padding: clamp(26px, 4vw, 48px); display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 28px 56px; }
-        .free-plan h3 { font-size: 1.5rem; font-weight: 800; }
-        .free-price { font-size: clamp(3.75rem, 7vw, 5.75rem); font-weight: 800; line-height: 1; letter-spacing: -0.05em; margin-top: 6px; }
-        .free-plan > div:first-child { flex: 1 1 200px; }
-        .free-text { flex: 2 1 260px; min-width: 0; }
-        .free-text strong { display: block; font-size: 1.25rem; line-height: 1.4; margin-bottom: 8px; }
-        .plans-head { margin-top: 48px; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 16px 32px; }
-        .plans-head h3 { font-size: 1.625rem; font-weight: 800; letter-spacing: -0.02em; }
-        .switches { display: flex; flex-wrap: wrap; gap: 14px 20px; max-width: 100%; }
-        .switch { display: flex; border: 2px solid var(--butta-navy); max-width: 100%; }
-        .switch button { font-size: 1rem; font-weight: 700; line-height: 1.2; min-height: 46px; padding: 6px 18px; border: 0; background: #fff; cursor: pointer; }
+        .switch { display: flex; background: #fff; border-radius: 999px; padding: 5px; max-width: 100%; }
+        .switch button { font-size: 1rem; font-weight: 700; line-height: 1.2; min-height: 44px; padding: 6px 18px; border: 0; border-radius: 999px; background: none; cursor: pointer; }
         .switch button[aria-pressed="true"] { background: var(--butta-navy); color: #fff; }
-        .plans { margin-top: 22px; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 290px), 1fr)); gap: 20px; }
-        .plan { background: #fff; padding: 30px 28px; display: flex; flex-direction: column; min-width: 0; }
-        .plan h4 { font-size: 1.375rem; font-weight: 800; }
-        .plan-price { margin-top: 10px; font-size: 2.875rem; font-weight: 800; letter-spacing: -0.04em; line-height: 1; }
-        .plan-per { margin-top: 8px; font-size: 1rem; color: var(--muted); }
-        .plan ul { margin: 22px 0 26px; display: grid; gap: 9px; }
-        .plan-back { margin: auto 0 18px; font-weight: 700; font-size: 1rem; }
-        .plan a { display: block; text-align: center; border: 2px solid var(--butta-navy); font-weight: 700; padding: 12px; text-decoration: none; }
+        .price-head { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 24px 40px; }
+        .price-head h2 { flex: 1 1 420px; min-width: 0; max-width: 11em; font-size: clamp(2.5rem, 4.5vw, 4rem); line-height: 1.02; letter-spacing: -0.04em; }
+        .switches { display: flex; flex-wrap: wrap; gap: 12px 16px; max-width: 100%; }
+        .ticks li { display: flex; align-items: flex-start; gap: 11px; }
+        .ticks li::before { content: ""; flex: none; width: 11px; height: 6px; margin: 8px 4px 0 3px; border: solid currentColor; border-width: 0 0 3px 3px; transform: rotate(-45deg); }
+        .free-plan { margin-top: 44px; background: var(--butta-deep); border-radius: 20px; padding: 28px 22px; display: grid; grid-template-columns: minmax(0, 1fr); gap: 28px 44px; align-items: center; }
+        .free-plan h3 { font-size: 1.5rem; font-weight: 800; letter-spacing: -0.02em; }
+        .free-price { margin-top: 4px; font-size: 4.75rem; font-weight: 800; line-height: 1; letter-spacing: -0.055em; white-space: nowrap; }
+        .free-plan p { margin-top: 10px; font-weight: 600; max-width: 15em; }
+        .free-plan .ticks { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 210px), 1fr)); gap: 12px 28px; }
+        .free-plan .btn { font-size: 1.25rem; padding: 19px 38px; }
+        .plans-head { margin-top: 60px; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 6px 32px; }
+        .plans-head h3 { font-size: 1.75rem; line-height: 1.2; font-weight: 800; letter-spacing: -0.03em; }
+        .plans-head p { color: var(--muted); }
+        .plans { margin-top: 22px; display: grid; grid-template-columns: minmax(0, 1fr); gap: 20px; }
+        .plan { --soft: var(--muted); --mark: var(--butta-navy); background: #fff; border-radius: 20px; padding: 28px 22px 22px; display: flex; flex-direction: column; min-width: 0; }
+        .plan.main { --soft: var(--on-navy); --mark: var(--butta-deep); background: var(--butta-navy); color: #fff; }
+        .plan h4 { font-size: 1.625rem; font-weight: 800; letter-spacing: -0.025em; line-height: 1.15; }
+        .plan-suits { margin-top: 6px; color: var(--soft); }
+        .plan-price { margin-top: 22px; display: flex; flex-wrap: wrap; align-items: baseline; gap: 0 9px; color: var(--soft); }
+        .plan-price span { font-size: 3.125rem; font-weight: 800; letter-spacing: -0.05em; line-height: 1; color: var(--mark); }
+        .plan-year { margin-top: 9px; font-size: 1rem; font-weight: 600; }
+        .plan a { margin-top: 22px; display: block; text-align: center; font-weight: 700; font-size: 1.125rem; padding: 15px 12px; border: 2px solid var(--butta-navy); border-radius: 12px; text-decoration: none; }
         .plan a:hover { background: var(--butta-navy); color: #fff; }
-        .compare { margin-top: clamp(64px, 7vw, 96px); }
-        .compare h3 { font-size: clamp(1.75rem, 3.2vw, 2.625rem); font-weight: 800; line-height: 1.1; letter-spacing: -0.03em; max-width: 20em; text-wrap: balance; }
-        .bars { margin-top: 32px; display: grid; gap: 20px; }
-        .bar-label { display: flex; justify-content: space-between; gap: 16px; font-weight: 700; font-size: 1.1875rem; }
-        .bar { margin-top: 8px; height: 34px; background: var(--butta-navy); }
-        .bar.app { background: var(--error); }
+        .plan.main a { background: var(--butta-deep); border-color: var(--butta-deep); color: var(--butta-navy); }
+        .plan.main a:hover { background: #fff; border-color: #fff; }
+        .plan.main :focus-visible { outline-color: var(--butta-yellow); }
+        .plan-more { margin: 28px 0 14px; font-weight: 700; }
+        .plan .ticks { margin-bottom: 28px; display: grid; gap: 11px; }
+        .plan .ticks li::before { border-color: var(--mark); }
+        .plan-back { margin-top: auto; background: #FFF1C2; border-radius: 12px; padding: 16px 18px; font-size: 1rem; }
+        .plan.main .plan-back { background: #1C3A63; }
+        .plan-back strong { display: block; font-size: 1.4375rem; font-weight: 800; letter-spacing: -0.025em; line-height: 1.25; }
+        .compare { margin-top: 56px; background: var(--butta-navy); color: #fff; border-radius: 20px; padding: 32px 22px; display: grid; grid-template-columns: minmax(0, 1fr); gap: 36px 64px; align-items: center; }
+        .compare h3 { font-size: clamp(2.125rem, 4vw, 3.125rem); font-weight: 800; line-height: 1.04; letter-spacing: -0.04em; color: var(--butta-yellow); }
+        .compare-lede { margin-top: 16px; font-size: 1.125rem; color: var(--on-navy); }
+        .bars { display: grid; gap: 22px; }
+        .bar-label { display: flex; justify-content: space-between; align-items: baseline; gap: 16px; font-weight: 600; }
+        .bar-label strong { font-size: 1.5rem; font-weight: 800; letter-spacing: -0.02em; line-height: 1.3; }
+        .bar { margin-top: 8px; height: 26px; border-radius: 6px; background: #1C3A63; }
+        .bar span { display: block; height: 100%; border-radius: 6px; background: var(--butta-deep); }
+        .bar.app span { background: #FF8A73; }
         .small { font-size: 1rem; color: var(--muted); }
-        .compare .small { margin-top: 24px; max-width: 46em; }
+        .compare .small { color: var(--on-navy); }
+        @media (min-width: 960px) {
+            .free-plan { grid-template-columns: 230px minmax(0, 1fr) auto; padding: 40px 44px; }
+            .plans { margin-top: 52px; grid-template-columns: minmax(0, 1fr) minmax(0, 1.08fr) minmax(0, 1fr); }
+            .plan { padding: 32px 30px 30px; }
+            .plan.main { margin: -24px 0; padding: 56px 32px 52px; }
+            .plan-price span { font-size: 3.5rem; }
+            .compare { margin-top: 92px; padding: 52px 48px; grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr); }
+            .compare .small { grid-column: 1 / -1; }
+        }
+        @media (min-width: 960px) and (max-width: 1119px) {
+            .plan, .plan.main { padding-left: 20px; padding-right: 20px; }
+            .plan-price span { font-size: 2.875rem; }
+        }
 
         /* Sign up */
         .signup { background: var(--butta-deep); }
@@ -213,11 +244,11 @@
         @media (min-width: 900px) { .signup-grid { grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr); } }
         .signup h2 { font-size: clamp(2.375rem, 5vw, 4.125rem); line-height: 1; letter-spacing: -0.04em; }
         .signup-lede { margin-top: 22px; font-size: 1.1875rem; max-width: 26em; }
-        .card { background: #fff; padding: clamp(20px, 3.4vw, 44px); }
+        .card { background: #fff; border-radius: 20px; padding: clamp(20px, 3.4vw, 44px); }
         .form { display: grid; grid-template-columns: minmax(0, 1fr); gap: 20px; }
-        .plan-box { background: var(--butta-cream); padding: 18px; }
+        .plan-box { background: var(--butta-cream); border-radius: 12px; padding: 18px; }
         .f label.name { display: block; font-weight: 700; margin-bottom: 7px; }
-        .f input, .f select { display: block; width: 100%; min-width: 0; max-width: 100%; min-height: 54px; padding: 12px 14px; border: 2px solid var(--field); border-radius: 0; background-color: #fff; }
+        .f input, .f select { display: block; width: 100%; min-width: 0; max-width: 100%; min-height: 54px; padding: 12px 14px; border: 2px solid var(--field); border-radius: 10px; background-color: #fff; }
         .f select { font-weight: 700; }
         .f input:focus, .f select:focus { outline: 3px solid var(--butta-deep); outline-offset: 0; border-color: var(--butta-navy); }
         .f input[aria-invalid="true"] { border-color: var(--error); }
@@ -372,16 +403,8 @@
              data-bbd / data-usd: price text. Add -y for the yearly version. US prices are fixed, never converted. -->
         <section id="pricing" class="cream">
             <div class="wrap band">
-                <h2>Start free. Upgrade when you're busy.</h2>
-
-                <div class="free-plan">
-                    <div><h3>Free</h3><div class="free-price" data-bbd="BB$0" data-usd="US$0">BB$0</div></div>
-                    <div class="free-text"><strong>Up to 50 orders a month</strong><p>Ordering page, kitchen screen, live order tracking, WhatsApp updates and every payment type. We add your first 20 menu items. Your menu shows &ldquo;Powered by Butta&rdquo;.</p></div>
-                    <a class="btn" href="#signup" data-plan="free">Start free</a>
-                </div>
-
-                <div class="plans-head">
-                    <h3>Unlimited orders</h3>
+                <div class="price-head">
+                    <h2>Start free. Upgrade when you're busy.</h2>
                     <div class="switches">
                         <div class="switch" role="group" aria-label="Currency">
                             <button type="button" data-currency="bbd" aria-pressed="true">BBD</button>
@@ -389,44 +412,63 @@
                         </div>
                         <div class="switch" role="group" aria-label="Billing">
                             <button type="button" data-billing="monthly" aria-pressed="true">Monthly</button>
-                            <button type="button" data-billing="yearly" aria-pressed="false">Yearly, 2 months free</button>
+                            <button type="button" data-billing="yearly" aria-pressed="false">Yearly</button>
                         </div>
                     </div>
                 </div>
 
+                <div class="free-plan">
+                    <div><h3>Free</h3><div class="free-price" data-bbd="BB$0" data-usd="US$0">BB$0</div><p>Up to 50 orders a month, for as long as you like</p></div>
+                    <ul class="ticks"><li><span>Your own ordering page</span></li><li><span>Kitchen screen and alerts</span></li><li><span>Live order tracking</span></li><li><span>WhatsApp order updates</span></li><li><span>Every payment type</span></li><li><span>We add your first 20 items</span></li><li><span><span data-bbd="BB$0.30" data-usd="US$0.15">BB$0.30</span> back per order</span></li><li><span>Shows &ldquo;Powered by Butta&rdquo;</span></li></ul>
+                    <a class="btn" href="#signup" data-plan="free">Start free</a>
+                </div>
+
+                <div class="plans-head">
+                    <h3>Unlimited orders and staff</h3>
+                    <p>Prices are per location. No long-term contracts.</p>
+                </div>
                 <div class="plans">
                     <div class="plan">
                         <h4>Starter</h4>
-                        <div class="plan-price" data-bbd="BB$59" data-usd="US$30" data-bbd-y="BB$49" data-usd-y="US$25">BB$59</div>
-                        <p class="plan-per" data-bbd="a month per location" data-usd="a month per location" data-bbd-y="a month per location, BB$590 paid yearly" data-usd-y="a month per location, US$300 paid yearly">a month per location</p>
-                        <ul><li>Everything in Free</li><li>No monthly order limit</li><li>We add your menu, up to 100 items</li></ul>
-                        <p class="plan-back">Earn back <span data-bbd="BB$0.30" data-usd="US$0.15">BB$0.30</span> an order</p>
+                        <p class="plan-suits">For takeaways and small kitchens</p>
+                        <div class="plan-price"><span data-bbd="BB$59" data-usd="US$30" data-bbd-y="BB$49" data-usd-y="US$25">BB$59</span> a month</div>
+                        <p class="plan-year" data-bbd="Or BB$590 a year, and save BB$118" data-usd="Or US$300 a year, and save US$60" data-bbd-y="BB$590 a year. You save BB$118." data-usd-y="US$300 a year. You save US$60.">Or BB$590 a year, and save BB$118</p>
                         <a href="#signup" data-plan="starter">Choose Starter</a>
+                        <p class="plan-more">Everything in Free, plus</p>
+                        <ul class="ticks"><li><span>No monthly order limit</span></li><li><span>We add your menu, up to 100 items</span></li></ul>
+                        <div class="plan-back">You earn back<strong><span data-bbd="BB$0.30" data-usd="US$0.15">BB$0.30</span> an order</strong>That's <span data-bbd="BB$30" data-usd="US$15">BB$30</span> on 100 orders</div>
                     </div>
-                    <div class="plan">
+                    <div class="plan main">
                         <h4>Professional</h4>
-                        <div class="plan-price" data-bbd="BB$149" data-usd="US$75" data-bbd-y="BB$124" data-usd-y="US$62.50">BB$149</div>
-                        <p class="plan-per" data-bbd="a month per location" data-usd="a month per location" data-bbd-y="a month per location, BB$1,490 paid yearly" data-usd-y="a month per location, US$750 paid yearly">a month per location</p>
-                        <ul><li>Everything in Starter</li><li>Staff tablet for walk-ins and phone orders</li><li>Dine-in tables and bar tabs</li><li>Manager PIN for voids and discounts</li><li>Sales reports</li></ul>
-                        <p class="plan-back">Earn back <span data-bbd="BB$0.45" data-usd="US$0.23">BB$0.45</span> an order</p>
+                        <p class="plan-suits">For dine-in and busy counters</p>
+                        <div class="plan-price"><span data-bbd="BB$149" data-usd="US$75" data-bbd-y="BB$124" data-usd-y="US$62.50">BB$149</span> a month</div>
+                        <p class="plan-year" data-bbd="Or BB$1,490 a year, and save BB$298" data-usd="Or US$750 a year, and save US$150" data-bbd-y="BB$1,490 a year. You save BB$298." data-usd-y="US$750 a year. You save US$150.">Or BB$1,490 a year, and save BB$298</p>
                         <a href="#signup" data-plan="professional">Choose Professional</a>
+                        <p class="plan-more">Everything in Starter, plus</p>
+                        <ul class="ticks"><li><span>Staff tablet for walk-ins and phone orders</span></li><li><span>Dine-in tables and bar tabs</span></li><li><span>Manager PIN for voids and discounts</span></li><li><span>Sales reports</span></li></ul>
+                        <div class="plan-back">You earn back<strong><span data-bbd="BB$0.45" data-usd="US$0.23">BB$0.45</span> an order</strong>That's <span data-bbd="BB$45" data-usd="US$23">BB$45</span> on 100 orders</div>
                     </div>
                     <div class="plan">
                         <h4>Premium</h4>
-                        <div class="plan-price" data-bbd="BB$249" data-usd="US$125" data-bbd-y="BB$207" data-usd-y="US$104">BB$249</div>
-                        <p class="plan-per" data-bbd="a month per location" data-usd="a month per location" data-bbd-y="a month per location, BB$2,490 paid yearly" data-usd-y="a month per location, US$1,250 paid yearly">a month per location</p>
-                        <ul><li>Everything in Professional</li><li>Multi-station kitchen screens</li><li>Priority support</li><li>Custom integrations</li></ul>
-                        <p class="plan-back">Earn back <span data-bbd="BB$0.60" data-usd="US$0.30">BB$0.60</span> an order</p>
+                        <p class="plan-suits">For kitchens with several stations</p>
+                        <div class="plan-price"><span data-bbd="BB$249" data-usd="US$125" data-bbd-y="BB$207" data-usd-y="US$104">BB$249</span> a month</div>
+                        <p class="plan-year" data-bbd="Or BB$2,490 a year, and save BB$498" data-usd="Or US$1,250 a year, and save US$250" data-bbd-y="BB$2,490 a year. You save BB$498." data-usd-y="US$1,250 a year. You save US$250.">Or BB$2,490 a year, and save BB$498</p>
                         <a href="#signup" data-plan="premium">Choose Premium</a>
+                        <p class="plan-more">Everything in Professional, plus</p>
+                        <ul class="ticks"><li><span>Multi-station kitchen screens</span></li><li><span>Priority support</span></li><li><span>Custom integrations</span></li></ul>
+                        <div class="plan-back">You earn back<strong><span data-bbd="BB$0.60" data-usd="US$0.30">BB$0.60</span> an order</strong>That's <span data-bbd="BB$60" data-usd="US$30">BB$60</span> on 100 orders</div>
                     </div>
                 </div>
 
                 <div class="compare">
-                    <h3>What 100 orders a month costs you</h3>
+                    <div>
+                        <h3>Keep up to <span data-bbd="BB$451" data-usd="US$225">BB$451</span> more a month</h3>
+                        <p class="compare-lede">That's Butta Starter next to a delivery app that takes 12%, on 100 orders a month.</p>
+                    </div>
                     <div class="bars">
-                        <div><div class="bar-label"><span>12% delivery app</span><span data-bbd="BB$480" data-usd="US$240">BB$480</span></div><div class="bar app"></div></div>
-                        <div><div class="bar-label"><span>Butta Professional</span><span data-bbd="BB$104" data-usd="US$52">BB$104</span></div><div class="bar" style="width:21.7%"></div></div>
-                        <div><div class="bar-label"><span>Butta Starter</span><span data-bbd="BB$29" data-usd="US$15">BB$29</span></div><div class="bar" style="width:6%"></div></div>
+                        <div><div class="bar-label"><span>12% delivery app</span><strong data-bbd="BB$480" data-usd="US$240">BB$480</strong></div><div class="bar app"><span style="width:100%"></span></div></div>
+                        <div><div class="bar-label"><span>Butta Professional</span><strong data-bbd="BB$104" data-usd="US$52">BB$104</strong></div><div class="bar"><span style="width:21.7%"></span></div></div>
+                        <div><div class="bar-label"><span>Butta Starter</span><strong data-bbd="BB$29" data-usd="US$15">BB$29</strong></div><div class="bar"><span style="width:6%"></span></div></div>
                     </div>
                     <p class="small">Based on an average order of <span data-bbd="BB$40" data-usd="US$20">BB$40</span>. Butta figures are the monthly fee, billed monthly, minus what you earn back. Guests also pay a <span data-bbd="BB$1.75" data-usd="US$0.88">BB$1.75</span> convenience fee on each Butta order.</p>
                 </div>
