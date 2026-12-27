@@ -10,7 +10,7 @@ const ALERT_TO = process.env.SIGNUP_ALERT_TO || 'arrilan.solutions@gmail.com';
 const MAX_PER_IP_PER_HOUR = 5;
 const MAX_CONFIRMATIONS_PER_EMAIL_PER_DAY = 2;
 
-// BB$ prices. Keep in step with the pricing section of the site.
+// BB$ prices. Keep in step with the prices in butta.html, index.html and terms.html.
 const PLANS = {
   free: { name: 'Free', monthly: 0, yearly: 0 },
   starter: { name: 'Starter', monthly: 59, yearly: 590 },
@@ -47,9 +47,9 @@ function readSignup(b) {
     email: line(b.email, 254).toLowerCase(),
     phone: line(b.phone, 40),
     is_whatsapp: Boolean(b.isWhatsApp),
-    address: line(b.address),
-    city: line(b.city, 100),
-    country: Object.hasOwn(COUNTRIES, b.country) ? b.country : '',
+    address: line(b.address) || null, // the short form on /butta leaves out address, city and country
+    city: line(b.city, 100) || null,
+    country: Object.hasOwn(COUNTRIES, b.country) ? b.country : null,
     cuisine_type: line(b.cuisineType, 40) || null,
     plan,
     billing,
@@ -65,12 +65,12 @@ function readSignup(b) {
   };
 
   let error = null;
-  if (!row.business_name || !row.contact_name || !row.address || !row.city || !row.country) {
-    error = 'Some business details are missing. Go back to the first step and check them.';
+  if (!row.business_name || !row.contact_name) {
+    error = 'Please add your restaurant name and your own name.';
   } else if (!/^[^\s@<>",;]+@[^\s@<>",;]+\.[^\s@<>",;]{2,}$/.test(row.email)) {
-    error = 'That email address does not look right. Go back to the first step and check it.';
+    error = 'That email address does not look right. Please check it.';
   } else if (row.phone.replace(/\D/g, '').length < 7) {
-    error = 'That phone number looks too short. Go back to the first step and check it.';
+    error = 'That phone number looks too short. Please check it.';
   } else if (/:\/\/|www\./i.test(row.business_name + ' ' + row.contact_name)) {
     error = 'Please leave web links out of the business and contact names.';
   } else if (!b.agreeTerms) {
@@ -122,7 +122,7 @@ function alertEmail(s) {
   const rows = [
     ['Business', s.business_name], ['Contact', s.contact_name], ['Email', s.email],
     ['Phone', s.phone + (s.is_whatsapp ? ' (WhatsApp)' : '')],
-    ['Address', `${s.address}, ${s.city}, ${COUNTRIES[s.country]}`], ['Cuisine', s.cuisine_type],
+    ['Address', [s.address, s.city, COUNTRIES[s.country]].filter(Boolean).join(', ')], ['Cuisine', s.cuisine_type],
     ['Plan', `${PLANS[s.plan].name}, ${priceText(s)}`], ['Orders a month', s.order_volume],
     ['Takes online orders', yn(s.accepts_online_orders)], ['Orders come by', s.ordering_methods.join(', ')],
     ['Has a POS', yn(s.has_pos) + (s.pos_name ? ` (${s.pos_name})` : '')],
@@ -142,7 +142,7 @@ function alertEmail(s) {
 function confirmationEmail(s) {
   const paras = [
     `Hi ${s.contact_name},`,
-    `Thank you for signing ${s.business_name} up for Butta. We have your details, and we'll contact you within 24 hours to complete your setup.`,
+    `Thank you for signing ${s.business_name} up for Butta. We have your details, and we'll call you within 24 hours, Monday to Saturday, to complete your setup.`,
     `Your plan: ${PLANS[s.plan].name}, ${priceText(s)}.`,
     'If you need to change anything, just reply to this email.',
   ];

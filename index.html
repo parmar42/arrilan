@@ -295,7 +295,7 @@
         /* Signup modal */
         .signup-modal { display: none; position: fixed; inset: 0; background: rgba(0,0,0,.6); z-index: 10001; padding: 20px; }
         .signup-modal.active { display: flex; align-items: center; justify-content: center; }
-        .signup-modal-content { background: #fff; width: 100%; max-width: 700px; max-height: 92vh; overflow-y: auto; overscroll-behavior: contain; -webkit-overflow-scrolling: touch; position: relative; animation: modal-in .2s ease; }
+        .signup-modal-content { background: #fff; width: 100%; max-width: 700px; max-height: 92vh; overflow-y: auto; overscroll-behavior: contain; overflow-x: hidden; -webkit-overflow-scrolling: touch; position: relative; animation: modal-in .2s ease; }
         .signup-modal { overscroll-behavior: contain; }
         html.modal-open, html.modal-open body { overflow: hidden; }
         body.modal-open { position: fixed; left: 0; right: 0; width: 100%; }
@@ -313,13 +313,16 @@
         .step-subtitle { color: var(--muted); margin-bottom: 24px; }
         .fg { margin-bottom: 20px; }
         .fg > label, .fg > .fg-label { display: block; font-weight: 700; margin-bottom: 8px; }
-        .fg input[type="text"], .fg input[type="email"], .fg input[type="tel"], .fg input[type="date"], .fg select, .fg textarea { width: 100%; font: inherit; padding: 12px 14px; border: 2px solid var(--line); border-radius: 0; background: #fff; }
+        .fg input[type="text"], .fg input[type="email"], .fg input[type="tel"], .fg input[type="date"], .fg select, .fg textarea { display: block; width: 100%; min-width: 0; max-width: 100%; font: inherit; padding: 12px 14px; border: 2px solid var(--line); border-radius: 0; background: #fff; }
+        /* iPhones give date fields their own width unless their built-in look is turned off */
+        .fg input[type="date"] { -webkit-appearance: none; appearance: none; min-height: 55px; }
+        .fg input[type="date"]::-webkit-date-and-time-value { text-align: left; }
         .fg input:focus, .fg select:focus, .fg textarea:focus { outline: none; border-color: var(--blue-ink); }
-        .two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+        .two-col { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
         .choice-row { display: flex; gap: 24px; margin-top: 8px; }
         .choice-row label, .whatsapp-toggle, .checkbox-item { display: flex; align-items: center; gap: 8px; font-weight: 400; margin: 0; cursor: pointer; }
         .whatsapp-toggle { margin-top: 8px; color: var(--muted); font-size: .92rem; }
-        .checkbox-group { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 12px; margin-top: 8px; }
+        .checkbox-group { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 190px), 1fr)); gap: 12px; margin-top: 8px; }
         input[type="checkbox"], input[type="radio"] { accent-color: var(--blue-ink); width: 18px; height: 18px; }
         .plan-selection-cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: 12px; margin-bottom: 24px; }
         .plan-card { position: relative; border: 2px solid var(--line); padding: 14px; cursor: pointer; display: block; }
@@ -352,7 +355,7 @@
         @media (max-width: 640px) {
             .signup-modal { padding: 0; }
             .signup-modal-content { max-height: 100vh; height: 100vh; max-height: 100dvh; height: 100dvh; }
-            .two-col, .checks { grid-template-columns: 1fr; }
+            .two-col, .checks { grid-template-columns: minmax(0, 1fr); }
         }
         @media (prefers-reduced-motion: reduce) {
             html { scroll-behavior: auto; }
@@ -923,12 +926,13 @@
         function openMobileMenu() {
             mobileMenu.classList.add('active'); overlay.classList.add('active');
             mobileMenu.setAttribute('aria-hidden', 'false'); mobileMenuBtn.setAttribute('aria-expanded', 'true');
-            document.body.style.overflow = 'hidden';
+            lockPageScroll();
         }
         function closeMobileMenu() {
+            if (!mobileMenu.classList.contains('active')) return;
             mobileMenu.classList.remove('active'); overlay.classList.remove('active');
             mobileMenu.setAttribute('aria-hidden', 'true'); mobileMenuBtn.setAttribute('aria-expanded', 'false');
-            document.body.style.overflow = '';
+            unlockPageScroll();
         }
         mobileMenuBtn.addEventListener('click', openMobileMenu);
         mobileMenuClose.addEventListener('click', closeMobileMenu);
@@ -1017,14 +1021,7 @@
             unlockPageScroll();
         }
         closeSignupModal.addEventListener('click', closeModal);
-        // Close on a backdrop click only when the press also started on the backdrop,
-        // so dragging out of a field (e.g. selecting text) doesn't close the form.
-        let pressStartedOnBackdrop = false;
-        signupModal.addEventListener('pointerdown', e => { pressStartedOnBackdrop = (e.target === signupModal); });
-        signupModal.addEventListener('click', e => {
-            if (e.target === signupModal && pressStartedOnBackdrop) closeModal();
-            pressStartedOnBackdrop = false;
-        });
+        // Clicking or dragging outside the form does nothing: only the X or Esc closes it.
         document.addEventListener('keydown', e => {
             if (e.key !== 'Escape') return;
             if (signupModal.classList.contains('active')) closeModal();
