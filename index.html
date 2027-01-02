@@ -20,214 +20,143 @@
     <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700;800&family=Newsreader:opsz,wght@6..72,400..600&family=Hanken+Grotesk:wght@400;600;700;800&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700;800&family=Newsreader:opsz,wght@6..72,500&display=swap" rel="stylesheet">
     <style>
         :root {
             --blue: #1688EE;
             --blue-ink: #0A5BB5;
             --ink: #000000;
-            --paper: #ffffff;
             --mist: #F2F5F8;
             --line: #DDE3EA;
             --muted: #46515C;
-            --butta-yellow: #FFE17A;
-            --butta-deep: #FFD43B;
+            --butta-yellow: #FFD43B;
             --butta-navy: #0B2545;
-            --butta-cream: #FFF8E7;
-            --butta-ink: #15140F;
             --font: 'Archivo', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
             --pad: clamp(20px, 4vw, 48px);
-            --header-h: 76px;
         }
         *, *::before, *::after { box-sizing: border-box; }
-        html { scroll-behavior: smooth; }
-        body { margin: 0; font-family: var(--font); font-size: 1.0625rem; line-height: 1.6; color: var(--ink); background: var(--paper); overflow-x: hidden; -webkit-font-smoothing: antialiased; }
-        img { display: block; max-width: 100%; }
-        a { color: inherit; }
-        h1, h2, h3, h4, p, ul, ol, dl, dd { margin: 0; }
-        ul, ol { padding: 0; list-style: none; }
+        html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
+        body { margin: 0; font-family: var(--font); font-size: 1.0625rem; line-height: 1.55; color: var(--ink); background: #fff; -webkit-font-smoothing: antialiased; }
+        img { display: block; max-width: 100%; height: auto; }
+        h1, h2, h3, p, ul { margin: 0; }
+        ul { padding: 0; list-style: none; }
         :focus-visible { outline: 3px solid var(--blue-ink); outline-offset: 3px; }
-        .skip { position: absolute; left: -9999px; top: 8px; background: var(--ink); color: #fff; padding: 10px 16px; z-index: 2000; }
+        .skip { position: absolute; left: -9999px; top: 8px; background: var(--ink); color: #fff; padding: 10px 16px; z-index: 10; }
         .skip:focus { left: 8px; }
-
-        .wrap { max-width: 1200px; margin: 0 auto; padding: 0 var(--pad); }
-        .section { padding: clamp(64px, 9vw, 128px) 0; scroll-margin-top: var(--header-h); }
-        .section-tint { background: var(--mist); }
-        .h2 { font-size: clamp(2rem, 4.6vw, 3.5rem); font-weight: 800; line-height: 1.04; letter-spacing: -0.035em; max-width: 18ch; text-wrap: balance; }
-        .lede { font-size: 1.1875rem; color: var(--muted); max-width: 40rem; }
-        .sq { display: inline-block; width: 0.7em; height: 0.7em; background: var(--blue); flex: none; }
+        .wrap { max-width: 1200px; margin: 0 auto; padding-left: var(--pad); padding-right: var(--pad); }
+        .h2 { font-size: clamp(2.125rem, 4.6vw, 3.75rem); font-weight: 800; line-height: 1.03; letter-spacing: -0.035em; text-wrap: balance; }
 
         /* Buttons and links */
-        .btn { display: inline-flex; align-items: center; justify-content: center; font: inherit; font-weight: 700; font-size: 1rem; padding: 15px 26px; background: var(--ink); color: #fff; border: 2px solid var(--ink); text-decoration: none; cursor: pointer; transition: background .15s, color .15s; }
-        .btn:hover { background: var(--blue-ink); border-color: var(--blue-ink); }
-        .btn-line { background: transparent; color: var(--ink); }
-        .btn-line:hover { background: var(--ink); border-color: var(--ink); color: #fff; }
-        .link { font-weight: 700; color: var(--blue-ink); text-decoration: underline; text-underline-offset: 4px; text-decoration-thickness: 2px; }
-        .link:hover { color: var(--ink); }
+        .btn { display: inline-block; font: inherit; font-weight: 700; line-height: 1.5; padding: 16px 30px; background: var(--ink); color: #fff; border: 0; border-radius: 0; text-decoration: none; cursor: pointer; transition: background .15s, color .15s; }
+        .btn:hover { background: var(--blue-ink); }
+        .btn-butta { background: var(--butta-yellow); color: var(--butta-navy); font-size: 1.125rem; }
+        .btn-butta:hover { background: #fff; }
+        .btn-bm { background: #00CDCC; color: #06292D; }
+        .btn-bm:hover { background: #fff; }
+        .text-link { display: inline-block; padding: 10px 0; font-weight: 700; color: inherit; text-decoration: underline; text-underline-offset: 5px; text-decoration-thickness: 2px; }
+        .text-link:hover { text-decoration-thickness: 3px; }
+        .actions { margin-top: 32px; display: flex; flex-wrap: wrap; align-items: center; gap: 14px 30px; }
 
         /* Header */
-        .site-header { position: fixed; top: 0; left: 0; right: 0; height: var(--header-h); background: rgba(255,255,255,.96); border-bottom: 1px solid var(--line); z-index: 50; }
-        .nav { height: 100%; display: flex; align-items: center; justify-content: space-between; gap: 24px; }
+        .site-header { border-bottom: 1px solid var(--line); }
+        .nav { padding-top: 14px; padding-bottom: 14px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 4px 28px; }
+        .nav-logo { display: flex; align-items: center; min-height: 44px; }
         .nav-logo img { height: 40px; width: auto; }
-        .nav-list { display: none; gap: 30px; align-items: center; }
-        .nav-list a { text-decoration: none; font-weight: 600; font-size: 0.97rem; padding: 6px 0; border-bottom: 2px solid transparent; }
-        .nav-list a:hover { border-bottom-color: var(--blue); }
-        .nav-cta { display: none; padding: 11px 20px; }
-        .menu-btn { display: inline-flex; flex-direction: column; justify-content: center; gap: 6px; width: 44px; height: 44px; padding: 0 10px; background: none; border: 0; cursor: pointer; }
-        .menu-btn span { display: block; height: 3px; background: var(--ink); }
-        @media (min-width: 900px) {
-            .nav-list, .nav-cta { display: flex; }
-            .menu-btn { display: none; }
-        }
-        .drawer { position: fixed; top: 0; right: 0; width: min(86vw, 340px); height: 100%; background: #fff; z-index: 1000; transform: translateX(100%); visibility: hidden; transition: transform .25s ease, visibility .25s; padding: 20px 24px 32px; display: flex; flex-direction: column; }
-        .drawer.active { transform: none; visibility: visible; }
-        .drawer-top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px; }
-        .drawer-top img { height: 34px; width: auto; }
-        .drawer-close { font-size: 2rem; line-height: 1; background: none; border: 0; cursor: pointer; width: 44px; height: 44px; }
-        .drawer a:not(.btn) { display: block; padding: 14px 0; border-bottom: 1px solid var(--line); font-weight: 600; text-decoration: none; }
-        .drawer .btn { margin-top: 24px; }
-        .scrim { position: fixed; inset: 0; background: rgba(0,0,0,.5); z-index: 999; opacity: 0; visibility: hidden; transition: opacity .25s, visibility .25s; }
-        .scrim.active { opacity: 1; visibility: visible; }
+        .nav-list { display: flex; flex-wrap: wrap; align-items: center; gap: 0 clamp(14px, 2.4vw, 32px); }
+        .nav-list a { display: block; padding: 10px 0; font-weight: 600; font-size: 1rem; color: inherit; text-decoration: none; }
+        .nav-list a:hover { text-decoration: underline; text-decoration-color: var(--blue); text-decoration-thickness: 2px; text-underline-offset: 6px; }
 
         /* Hero */
-        .hero { padding-top: calc(var(--header-h) + clamp(40px, 7vw, 96px)); }
-        .hero-title { font-size: clamp(2.7rem, 8.2vw, 6.9rem); font-weight: 800; line-height: 0.96; letter-spacing: -0.045em; max-width: 12.5em; text-wrap: balance; }
+        .hero { padding-top: clamp(48px, 7vw, 96px); padding-bottom: clamp(48px, 6vw, 84px); }
+        .hero h1 { font-size: clamp(2.875rem, 7.8vw, 6.875rem); font-weight: 800; line-height: 0.96; letter-spacing: -0.045em; text-wrap: balance; }
         .hero-stop { display: inline-block; width: 0.17em; height: 0.17em; background: var(--blue); margin-left: 0.07em; transform-origin: 0 100%; animation: stop-in .7s cubic-bezier(.2,.8,.2,1) .35s backwards; }
         @keyframes stop-in { from { transform: scale(0); } to { transform: scale(1); } }
-        .hero-row { display: flex; flex-wrap: wrap; gap: 28px 64px; align-items: flex-end; justify-content: space-between; margin-top: clamp(28px, 4vw, 48px); }
-        .hero-row .lede { flex: 1 1 28rem; }
-        .hero-actions { display: flex; flex-wrap: wrap; gap: 16px 24px; align-items: center; }
-        .hero picture { display: contents; }
-        .hero-photo { margin-top: clamp(40px, 6vw, 72px); width: 100%; height: auto; aspect-ratio: 1920 / 795; max-height: 82vh; object-fit: cover; object-position: 45% 50%; }
-        @media (max-width: 640px) { .hero-photo { aspect-ratio: 1250 / 712; object-position: 50% 50%; } }
-
-        /* Why section */
-        .loss { display: grid; gap: 40px; margin-top: 56px; }
-        .loss-item { border-top: 3px solid var(--ink); padding-top: 20px; }
-        .loss-item h3 { font-size: 1.375rem; font-weight: 700; line-height: 1.2; letter-spacing: -0.015em; margin-bottom: 10px; display: flex; gap: 12px; align-items: baseline; }
-        .loss-item p { color: var(--muted); }
-        @media (min-width: 800px) { .loss { grid-template-columns: repeat(3, 1fr); gap: 32px; } }
-        .change { margin-top: clamp(64px, 9vw, 112px); }
-        .change-head { font-size: clamp(1.5rem, 3vw, 2.25rem); font-weight: 800; letter-spacing: -0.03em; line-height: 1.1; margin-bottom: 28px; }
-        .change-table { width: 100%; border-collapse: collapse; }
-        .change-table th { text-align: left; font-size: 0.95rem; font-weight: 700; padding: 0 0 12px; }
-        .change-table th:last-child { color: var(--blue-ink); }
-        .change-table td { padding: 18px 24px 18px 0; border-top: 1px solid var(--line); vertical-align: top; width: 50%; }
-        .change-table td:first-child { color: var(--muted); }
-        .change-table td:last-child { font-weight: 600; padding-right: 0; }
-        @media (max-width: 640px) {
-            .change-table, .change-table tbody, .change-table tr, .change-table td { display: block; width: 100%; }
-            .change-table thead { display: none; }
-            .change-table tr { border-top: 1px solid var(--line); padding: 16px 0; }
-            .change-table td { border: 0; padding: 0; }
-            .change-table td:first-child { text-decoration: line-through; margin-bottom: 4px; }
-        }
-
-        /* Services */
-        .services-list { margin-top: 56px; border-bottom: 2px solid var(--ink); }
-        .service { display: grid; gap: 20px; padding: 40px 0; border-top: 2px solid var(--ink); }
-        .service h3 { font-size: clamp(1.5rem, 2.6vw, 2.125rem); font-weight: 800; line-height: 1.1; letter-spacing: -0.03em; display: flex; gap: 14px; align-items: baseline; }
-        .service-body > p { font-size: 1.1875rem; max-width: 38rem; }
-        .service dl { margin-top: 20px; display: grid; gap: 10px; max-width: 38rem; }
-        .service dt { font-weight: 700; font-size: 0.95rem; }
-        .service dd { color: var(--muted); }
-        .service .link { display: inline-block; margin-top: 22px; }
-        @media (min-width: 900px) {
-            .service { grid-template-columns: 5fr 7fr; gap: 56px; padding: 52px 0; }
-            .service dl { grid-template-columns: 7rem 1fr; gap: 8px 20px; }
-        }
-        .also { margin-top: 56px; display: flex; flex-wrap: wrap; gap: 20px 56px; justify-content: space-between; align-items: center; background: #fff; padding: clamp(24px, 4vw, 40px); }
-        .also p { font-size: 1.1875rem; max-width: 44rem; }
-        .also strong { font-weight: 700; }
+        .hero-row { margin-top: clamp(28px, 3.4vw, 44px); display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 28px 64px; }
+        .hero-row p { flex: 1 1 280px; max-width: 34em; font-size: 1.1875rem; color: var(--muted); }
 
         /* Butta */
-        .butta { background: #071A33; color: #fff; scroll-margin-top: var(--header-h); padding: clamp(56px, 8vw, 104px) 0; }
-        .butta-grid { display: grid; grid-template-columns: minmax(0, 1fr); gap: 44px 64px; align-items: center; }
-        @media (min-width: 900px) { .butta-grid { grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr); } }
-        .butta-logo { width: 220px; height: auto; }
-        .butta-h2 { margin-top: 28px; font-size: clamp(2rem, 4vw, 3.1rem); font-weight: 800; letter-spacing: -0.035em; line-height: 1.05; color: var(--butta-yellow); text-wrap: balance; }
-        .butta-points { margin: 28px 0; border-bottom: 1px solid #38496A; }
-        .butta-points li { padding: 14px 0; border-top: 1px solid #38496A; color: #D5DEEA; }
-        .butta-points strong { display: block; color: #fff; }
-        .butta-price { font-weight: 700; margin-bottom: 22px; }
-        .btn-butta { background: var(--butta-deep); border-color: var(--butta-deep); color: var(--butta-navy); }
-        .btn-butta:hover { background: #fff; border-color: #fff; color: var(--butta-navy); }
+        .butta { background: #071A33; color: #fff; text-align: center; padding-top: clamp(56px, 7vw, 96px); }
+        .butta-logo { width: clamp(190px, 20vw, 250px); margin: 0 auto; }
+        .butta h2 { margin-top: 30px; font-size: clamp(2.125rem, 4.8vw, 4rem); }
+        .butta-offer { margin-top: 18px; font-size: clamp(1.125rem, 1.5vw, 1.3125rem); color: #D5DEEA; }
+        .butta .actions { justify-content: center; }
+        .butta .text-link { font-size: 1.125rem; }
         .butta :focus-visible { outline-color: var(--butta-yellow); }
-        .butta figure { margin: 0; }
-        .butta figure img { width: 100%; height: auto; border-radius: 3% / 4.6%; }
-        .butta figcaption { margin-top: 14px; font-size: .95rem; color: #D5DEEA; }
+        .butta-screens { width: 100%; max-width: 1920px; margin: clamp(20px, 3vw, 44px) auto 0; }
+
+        /* Guest and staff panels */
+        .panels { padding: 12px; display: grid; grid-template-columns: minmax(0, 1fr); gap: 12px; text-align: center; }
+        @media (min-width: 860px) { .panels { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); } }
+        .panel { padding: clamp(40px, 4.5vw, 64px) clamp(20px, 3vw, 44px) 40px; }
+        .panel h2 { font-size: clamp(1.75rem, 3vw, 2.625rem); font-weight: 800; line-height: 1.06; letter-spacing: -0.03em; text-wrap: balance; }
+        .panel-text { margin: 14px auto 0; max-width: 25em; font-size: 1.125rem; text-wrap: balance; }
+        .panel-guest { background: var(--butta-yellow); color: var(--butta-navy); height: clamp(560px, 50vw, 700px); padding-bottom: 0; overflow: hidden; }
+        .panel-guest img { width: min(80%, 330px); margin: 36px auto 0; }
+        .panel-staff { background: var(--mist); min-height: clamp(460px, 50vw, 700px); display: flex; flex-direction: column; }
+        .panel-staff .panel-text, .panel-note { color: var(--muted); }
+        .panel-staff img { width: 100%; max-width: 620px; margin: auto; border-radius: 3% / 4.6%; }
+        .panel-note { font-size: 0.9375rem; }
 
         /* BarbadosMenu */
-        .bm { display: grid; grid-template-columns: 1fr; scroll-margin-top: var(--header-h); font-family: 'Hanken Grotesk', var(--font); }
-        .bm-copy { background: #06393D; color: #F2FBFB; padding: clamp(56px, 8vw, 96px) var(--pad); }
-        .bm-mark { display: inline-block; background: #F6F0E4; padding: 10px 18px; line-height: 0; }
-        .bm-logo { display: block; height: 40px; width: auto; }
-        .bm-wm { display: block; line-height: 40px; font-weight: 800; font-size: 1.5rem; letter-spacing: -0.04em; color: #06292D; }
-        .bm-wm span { color: #006B6B; }
-        .bm-h2 { margin: 24px 0 20px; font-family: 'Newsreader', Georgia, serif; font-weight: 500; font-size: clamp(2.6rem, 5.4vw, 4rem); line-height: 1.02; letter-spacing: -0.015em; max-width: 12ch; }
-        .bm-lede { font-size: 1.1875rem; line-height: 1.55; color: #BFD9DA; max-width: 28rem; }
-        .bm-points { margin: 28px 0 36px; max-width: 28rem; border-bottom: 1px solid #2B5F63; }
-        .bm-points li { padding: 12px 0; border-top: 1px solid #2B5F63; }
-        .bm-actions { display: flex; flex-wrap: wrap; gap: 18px 28px; align-items: center; }
-        .bm-btn { display: inline-flex; background: #00CDCC; color: #06292D; font-weight: 700; padding: 15px 26px; text-decoration: none; border: 2px solid #00CDCC; transition: background .15s, border-color .15s; }
-        .bm-btn:hover { background: #fff; border-color: #fff; }
-        .bm-link { font-weight: 700; text-decoration: underline; text-underline-offset: 4px; text-decoration-thickness: 2px; }
-        .bm-link:hover { color: #00CDCC; }
-        .bm-copy :focus-visible { outline-color: #00CDCC; }
-        .bm-shots { background: #E9F0F0; display: flex; justify-content: center; align-items: flex-start; gap: 0; padding: 48px 20px 0; overflow: hidden; }
-        .bm-shots img { width: min(44vw, 290px); height: auto; flex: none; }
-        .bm-shots img + img { margin-left: -28px; margin-top: -24px; width: min(46vw, 316px); }
-        @media (min-width: 900px) {
-            .bm { grid-template-columns: 1fr 1fr; }
-            .bm-copy { padding-left: max(var(--pad), calc((100vw - 1200px) / 2 + var(--pad))); padding-right: clamp(32px, 5vw, 64px); }
-            .bm-shots { padding-top: 120px; }
-        }
+        .bm { background: #06393D; color: #F2FBFB; overflow: hidden; }
+        .bm-row { display: flex; flex-wrap: wrap; align-items: center; gap: 0 64px; }
+        .bm-copy { flex: 1 1 420px; min-width: 0; padding: clamp(56px, 7vw, 96px) 0; }
+        .bm-wm { font-size: 1.625rem; font-weight: 800; letter-spacing: -0.04em; }
+        .bm-wm span { color: #00CDCC; }
+        .bm h2 { margin-top: 20px; font-family: 'Newsreader', Georgia, serif; font-size: clamp(2.625rem, 5.4vw, 4.375rem); font-weight: 500; line-height: 1.02; letter-spacing: -0.015em; text-wrap: balance; }
+        .bm-lede { margin-top: 20px; max-width: 27em; font-size: 1.1875rem; color: #BFD9DA; }
+        .bm :focus-visible { outline-color: #00CDCC; }
+        .bm-shots { flex: 1 1 340px; min-width: 0; height: clamp(440px, 46vw, 640px); display: flex; justify-content: center; align-items: flex-start; gap: 20px; padding-top: clamp(0px, 5vw, 72px); }
+        .bm-shots img { width: min(46%, 270px); }
+        .bm-shots img:first-child { margin-top: 56px; }
 
-        /* About */
-        .about { display: grid; gap: 40px; }
-        @media (min-width: 900px) { .about { grid-template-columns: 5fr 7fr; gap: 72px; } }
-        .about-copy { display: grid; gap: 20px; max-width: 40rem; }
-        .about-copy p { color: var(--muted); }
-        .about-copy p:first-child { color: var(--ink); font-size: 1.25rem; }
-        .principles { display: grid; gap: 36px; margin-top: 48px; }
-        @media (min-width: 700px) { .principles { max-width: 36rem; } }
-        .principles h3 { font-size: 1.25rem; font-weight: 700; letter-spacing: -0.015em; padding-bottom: 12px; border-bottom: 3px solid var(--ink); margin-bottom: 8px; }
-        .principles li { padding: 12px 0; border-bottom: 1px solid var(--line); }
-        .about-cta { margin-top: 48px; }
+        /* Services */
+        .services { padding-top: clamp(64px, 8vw, 116px); padding-bottom: clamp(64px, 8vw, 116px); }
+        .services ul { margin-top: clamp(32px, 4vw, 52px); border-bottom: 2px solid var(--ink); }
+        .services li { border-top: 1px solid #C3CCD6; padding: 26px 0; display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px 40px; }
+        .services li:first-child { border-top: 2px solid var(--ink); }
+        .services h3 { flex: 1 1 320px; min-width: 0; font-size: clamp(1.4375rem, 2.2vw, 1.875rem); font-weight: 800; line-height: 1.15; letter-spacing: -0.025em; }
+        .services li p { flex: 1 1 420px; min-width: 0; font-size: 1.125rem; color: var(--muted); }
+        @media (max-width: 860px) { .services h3, .services li p { flex: 1 1 100%; } }
+        .services-note { margin-top: 30px; max-width: 40em; font-size: 1.125rem; }
+
+        /* Why start with Arrilan */
+        .why { background: var(--mist); }
+        .why .wrap { padding-top: clamp(64px, 8vw, 108px); padding-bottom: clamp(64px, 8vw, 108px); }
+        .cards { margin-top: clamp(32px, 4vw, 52px); display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 230px), 1fr)); gap: 12px; }
+        .card { background: #fff; padding: 30px 26px 34px; }
+        .card h3 { font-size: 1.5rem; font-weight: 800; line-height: 1.15; letter-spacing: -0.025em; }
+        .card p { margin-top: 12px; color: var(--muted); }
 
         /* Contact */
-        .contact-grid { display: grid; gap: 40px; }
-        @media (min-width: 900px) { .contact-grid { grid-template-columns: 5fr 7fr; gap: 72px; } }
-        .contact-side { display: grid; gap: 20px; align-content: start; }
-        .contact-side .lede { max-width: 28rem; }
-        .form { background: #fff; padding: clamp(24px, 4vw, 44px); display: grid; gap: 22px; }
-        .field label, .field legend { display: block; font-weight: 700; margin-bottom: 8px; padding: 0; }
-        .field fieldset { border: 0; padding: 0; margin: 0; min-width: 0; }
-        .input { width: 100%; font: inherit; font-size: 1rem; padding: 13px 14px; border: 2px solid var(--line); border-radius: 0; background: #fff; color: var(--ink); transition: border-color .15s; }
-        .input:focus { outline: none; border-color: var(--blue-ink); }
+        .contact { padding-top: clamp(64px, 8vw, 116px); padding-bottom: clamp(64px, 8vw, 116px); display: grid; grid-template-columns: minmax(0, 1fr); gap: 40px 72px; }
+        @media (min-width: 900px) { .contact { grid-template-columns: minmax(0, 6fr) minmax(0, 7fr); } }
+        .contact-lede { margin-top: 20px; font-size: 1.1875rem; color: var(--muted); }
+        .contact .text-link { margin-top: 14px; font-size: 1.125rem; color: var(--blue-ink); }
+        .contact .text-link:hover { color: var(--ink); }
+        .form { display: grid; grid-template-columns: minmax(0, 1fr); gap: 20px; }
+        .form label { display: block; font-weight: 700; margin-bottom: 8px; }
+        .input { display: block; width: 100%; min-height: 54px; padding: 12px 16px; font: inherit; color: var(--ink); background: #fff; border: 2px solid #7A8794; border-radius: 0; -webkit-appearance: none; appearance: none; }
+        .input:focus { outline: 3px solid var(--blue-ink); outline-offset: 1px; }
         textarea.input { resize: vertical; }
-        .checks { display: grid; grid-template-columns: 1fr 1fr; gap: 10px 16px; }
-        .check { display: flex; align-items: center; gap: 10px; font-weight: 400 !important; margin: 0 !important; cursor: pointer; }
-        .check input { width: 18px; height: 18px; accent-color: var(--blue-ink); }
-        .form-note { font-size: 0.92rem; color: var(--muted); }
 
         /* Footer */
-        .site-footer { border-top: 1px solid var(--line); padding: 64px 0 32px; }
-        .footer-grid { display: grid; gap: 40px; }
-        @media (min-width: 800px) { .footer-grid { grid-template-columns: 1.4fr 1fr 1fr 1.2fr; gap: 48px; } }
-        .footer-grid img { height: 44px; width: auto; margin-bottom: 16px; }
-        .footer-grid h3 { font-size: 1rem; font-weight: 700; margin-bottom: 14px; }
-        .footer-grid li { margin-bottom: 8px; }
-        .footer-grid a { text-decoration: none; }
-        .footer-grid a:hover { text-decoration: underline; text-underline-offset: 4px; }
-        .footer-grid p { color: var(--muted); max-width: 22rem; }
-        .footer-grid .footer-tag { font-weight: 700; color: var(--ink); font-size: 1.1rem; }
-        .footer-base { margin-top: 48px; padding-top: 24px; border-top: 1px solid var(--line); color: var(--muted); font-size: 0.92rem; }
+        .site-footer { background: #000; color: #fff; }
+        .site-footer .wrap { padding-top: clamp(48px, 5vw, 72px); padding-bottom: 36px; }
+        .site-footer a { color: #fff; text-underline-offset: 4px; }
+        .site-footer :focus-visible { outline-color: #fff; }
+        .foot-row { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 36px 48px; }
+        .foot-about { flex: 1 1 280px; min-width: 0; }
+        .foot-tag { font-size: 1.5625rem; font-weight: 800; letter-spacing: -0.03em; line-height: 1.25; }
+        .foot-details { margin-top: 14px; color: #C3CCD6; }
+        .foot-details a { display: inline-block; padding: 8px 0; color: #C3CCD6; text-decoration: none; }
+        .foot-list { flex: 0 1 150px; }
+        .foot-list a { display: block; padding: 9px 0; text-decoration: none; }
+        .foot-details a:hover, .foot-list a:hover { text-decoration: underline; }
+        .foot-base { margin-top: 40px; padding-top: 18px; border-top: 1px solid #46515C; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 4px 32px; font-size: 0.9375rem; color: #C3CCD6; }
+        .foot-legal { display: flex; flex-wrap: wrap; gap: 0 26px; }
+        .foot-legal a { display: block; padding: 11px 0; }
 
-        /* Keeps the page behind still while the mobile menu is open */
-        html.menu-open, html.menu-open body { overflow: hidden; }
-        body.menu-open { position: fixed; left: 0; right: 0; width: 100%; }
-        @media (max-width: 640px) { .checks { grid-template-columns: minmax(0, 1fr); } }
         @media (prefers-reduced-motion: reduce) {
             html { scroll-behavior: auto; }
             *, *::before, *::after { animation: none !important; transition: none !important; }
@@ -238,378 +167,150 @@
     <a class="skip" href="#main">Skip to content</a>
 
     <!-- Header -->
-    <header class="site-header">
+    <header class="site-header" id="top">
         <nav class="wrap nav" aria-label="Main">
-            <a class="nav-logo" href="#top" aria-label="Arrilan Digital Studio home"><img src="arrilan-logo.png" alt="Arrilan Digital Studio" width="138" height="40"></a>
+            <a class="nav-logo" href="#top" aria-label="Arrilan Digital Studio home"><img src="/arrilan-logo.png" alt="Arrilan Digital Studio" width="138" height="40"></a>
             <ul class="nav-list">
-                <li><a href="#services">Services</a></li>
-                <li><a href="#butta">Butta</a></li>
+                <li><a href="/butta">Butta</a></li>
                 <li><a href="#barbadosmenu">BarbadosMenu</a></li>
-                <li><a href="blog/index.html">Blog</a></li>
-                <li><a href="#about">About</a></li>
-                <li><a href="#contact">Contact</a></li>
+                <li><a href="#services">Services</a></li>
+                <li><a href="/blog/index.html">Blog</a></li>
             </ul>
-            <a class="btn nav-cta" href="#contact">Get in touch</a>
-            <button class="menu-btn" id="mobile-menu-btn" aria-label="Open menu" aria-expanded="false" aria-controls="mobile-menu"><span></span><span></span><span></span></button>
         </nav>
     </header>
 
-    <!-- Mobile menu -->
-    <div class="drawer" id="mobile-menu" aria-hidden="true">
-        <div class="drawer-top">
-            <img src="arrilan-logo.png" alt="Arrilan Digital Studio">
-            <button class="drawer-close" id="mobile-menu-close" aria-label="Close menu">&times;</button>
-        </div>
-        <nav aria-label="Mobile">
-            <a href="#services">Services</a>
-            <a href="#butta">Butta</a>
-            <a href="#barbadosmenu">BarbadosMenu</a>
-            <a href="blog/index.html">Blog</a>
-            <a href="#about">About</a>
-            <a href="#contact">Contact</a>
-        </nav>
-        <a class="btn" href="#contact">Get in touch</a>
-    </div>
-    <div class="scrim" id="overlay"></div>
-
     <main id="main">
         <!-- Hero -->
-        <section class="hero" id="top">
-            <div class="wrap">
-                <h1 class="hero-title">We build the digital side of your restaurant<span class="hero-stop" aria-hidden="true"></span></h1>
-                <div class="hero-row">
-                    <p class="lede">Online ordering, kitchen screens, websites and customer chat for restaurants in Barbados and across the Caribbean.</p>
-                    <div class="hero-actions">
-                        <a class="btn" href="#contact">Talk to us</a>
-                        <a class="link" href="/butta">See Butta, our ordering platform</a>
-                    </div>
-                </div>
-            </div>
-            <picture>
-                <source media="(max-width: 640px)" srcset="/butta-screens-m.webp" width="1250" height="712">
-                <img class="hero-photo" src="/butta-screens.webp" alt="Butta on a kitchen screen, a staff tablet and a guest's phone, showing orders, the menu and order tracking" width="1920" height="795">
-            </picture>
-        </section>
-
-        <!-- Where restaurants lose money -->
-        <section class="section" id="why">
-            <div class="wrap">
-                <h2 class="h2">Restaurants lose money in ways nobody sees</h2>
-                <div class="loss">
-                    <div class="loss-item">
-                        <h3><span class="sq"></span>Orders arrive everywhere</h3>
-                        <p>WhatsApp, phone calls, Instagram and paper slips. Someone has to retype each one for the kitchen, and some get missed.</p>
-                    </div>
-                    <div class="loss-item">
-                        <h3><span class="sq"></span>Menus drift apart</h3>
-                        <p>A dish sells out but stays live on one platform. A price changes on your site but not on your delivery listing.</p>
-                    </div>
-                    <div class="loss-item">
-                        <h3><span class="sq"></span>The owner is the backup</h3>
-                        <p>When something goes wrong, it lands on the owner, usually after the customer has already been let down.</p>
-                    </div>
-                </div>
-
-                <div class="change">
-                    <h3 class="change-head">What changes once it is set up properly</h3>
-                    <table class="change-table">
-                        <thead><tr><th scope="col">Before</th><th scope="col">With Arrilan</th></tr></thead>
-                        <tbody>
-                            <tr><td>Staff copy orders between WhatsApp, calls and spreadsheets</td><td>Orders arrive in one place</td></tr>
-                            <tr><td>Menu changes are made platform by platform</td><td>One menu update reaches every channel</td></tr>
-                            <tr><td>No view of what is happening right now</td><td>A live view of open orders and kitchen load</td></tr>
-                            <tr><td>Mistakes are found when the customer complains</td><td>Orders are checked before they reach the kitchen</td></tr>
-                            <tr><td>The owner steps in to fix things</td><td>Staff handle it and the owner reviews the reports</td></tr>
-                        </tbody>
-                    </table>
-                </div>
-            </div>
-        </section>
-
-        <!-- Services -->
-        <section class="section section-tint" id="services">
-            <div class="wrap">
-                <h2 class="h2">What we build</h2>
-                <div class="services-list">
-                    <article class="service">
-                        <h3><span class="sq"></span>Customer Concierge</h3>
-                        <div class="service-body">
-                            <p>Replies to enquiries, takes bookings and sends order updates on WhatsApp and Instagram, with staff able to step in at any point.</p>
-                            <dl>
-                                <dt>Replaces</dt><dd>Slow replies, missed messages, different answers from different staff</dd>
-                                <dt>You get</dt><dd>Instant replies, a consistent experience, fewer interruptions for your team</dd>
-                            </dl>
-                            <a class="link" href="#contact">Set up customer messaging</a>
-                        </div>
-                    </article>
-                    <article class="service">
-                        <h3><span class="sq"></span>Custom Workflows</h3>
-                        <div class="service-body">
-                            <p>We connect the tools you already use, such as WhatsApp, Monday, Google Sheets, your CRM, POS and dashboards, so information moves between them without anyone copying it.</p>
-                            <dl>
-                                <dt>Replaces</dt><dd>Too many tools, copying between them, everything waiting on one person</dd>
-                                <dt>You get</dt><dd>Fewer tools, cleaner workflows, fewer errors</dd>
-                            </dl>
-                            <a class="link" href="#contact">Plan my workflow</a>
-                        </div>
-                    </article>
-                    <article class="service">
-                        <h3><span class="sq"></span>Websites and Digital Presence</h3>
-                        <div class="service-body">
-                            <p>Websites and web apps built around how your business sells, not dropped into a template.</p>
-                            <dl>
-                                <dt>Replaces</dt><dd>Generic site builders, an out-of-date online presence, web tools that stand alone</dd>
-                                <dt>You get</dt><dd>Fast, mobile-friendly sites connected to the tools you already use</dd>
-                            </dl>
-                            <a class="link" href="#contact">Request a website</a>
-                        </div>
-                    </article>
-                    <article class="service">
-                        <h3><span class="sq"></span>Chatbots and AI Assistants</h3>
-                        <div class="service-body">
-                            <p>An assistant trained on your menu, policies and common questions, answering customers on your website or WhatsApp at any hour.</p>
-                            <dl>
-                                <dt>Replaces</dt><dd>Generic chatbot templates, late replies, staff answering the same questions all day</dd>
-                                <dt>You get</dt><dd>Accurate, instant answers in your brand's voice, and less support work</dd>
-                            </dl>
-                            <a class="link" href="#contact">Build my assistant</a>
-                        </div>
-                    </article>
-                </div>
-                <div class="also">
-                    <p><strong>Restaurants are our focus.</strong> We also work with retail shops, distributors, clinics and service businesses that run on orders, bookings and messages.</p>
-                    <a class="btn btn-line" href="#contact">Tell us about your business</a>
-                </div>
+        <section class="hero wrap">
+            <h1>We build the digital side of your restaurant<span class="hero-stop" aria-hidden="true"></span></h1>
+            <div class="hero-row">
+                <p>Online ordering, kitchen screens, websites and customer chat for restaurants in Barbados and across the Caribbean.</p>
+                <a class="btn" href="#contact">Talk to us</a>
             </div>
         </section>
 
         <!-- Butta -->
         <section class="butta" id="butta">
-            <div class="wrap butta-grid">
-                <div>
-                    <img class="butta-logo" src="/butta-gold-tagline.png" alt="Butta. Smooth. Smart. Swift." width="817" height="343">
-                    <h2 class="butta-h2">Orders from your own menu, straight to your kitchen screen</h2>
-                    <ul class="butta-points">
-                        <li><strong>Easy for guests</strong>They order from your link, a QR code or WhatsApp. No app and no account.</li>
-                        <li><strong>Nothing to retype</strong>Each order lands on your kitchen screen with a sound alert.</li>
-                        <li><strong>Paid the way people pay here</strong>Card, cash, BimPay and 1stPay, with unlimited staff on every plan.</li>
-                    </ul>
-                    <p class="butta-price">Free plan available, paid from BB$59 a month</p>
-                    <a class="btn btn-butta" href="/butta">See Butta</a>
+            <div class="wrap">
+                <img class="butta-logo" src="/butta-gold-tagline.png" alt="Butta. Smooth. Smart. Swift." width="817" height="343">
+                <h2 class="h2">Take orders.<br>Run your kitchen.</h2>
+                <p class="butta-offer">Free for up to 50 orders a month. Paid plans from BB$59.</p>
+                <div class="actions">
+                    <a class="btn btn-butta" href="/butta#signup">Start free</a>
+                    <a class="text-link" href="/butta#how">See how it works</a>
                 </div>
-                <figure>
-                    <img src="/butta-tablet.webp" alt="Butta's staff tablet with menu items on the left and a new walk-in order on the right" width="790" height="516" loading="lazy">
-                    <figcaption>The staff tablet, on Professional and Premium plans.</figcaption>
-                </figure>
+            </div>
+            <picture>
+                <source media="(max-width: 640px)" srcset="/butta-screens-m.webp" width="1250" height="712">
+                <img class="butta-screens" src="/butta-screens.webp" alt="Butta on a kitchen screen, a staff tablet and a guest's phone, showing the same restaurant's menu and orders" width="1920" height="795">
+            </picture>
+        </section>
+
+        <!-- Two sides of Butta -->
+        <section class="panels" aria-label="Butta for guests and staff">
+            <div class="panel panel-guest">
+                <h2>Guests order from your own menu</h2>
+                <p class="panel-text">By link, QR code or WhatsApp. No app and no account.</p>
+                <img src="/butta-guest-menu.webp" alt="A restaurant's Butta menu on a phone, with fried chicken and rice, flying fish cutter, and pudding and souse" width="744" height="1560" loading="lazy">
+            </div>
+            <div class="panel panel-staff">
+                <h2>Your staff take the rest</h2>
+                <p class="panel-text">Walk-ins, phone orders and tables, all on one tablet.</p>
+                <img src="/butta-tablet.webp" alt="Butta's staff tablet with the menu on the left and a walk-in order on the right" width="790" height="516" loading="lazy">
+                <p class="panel-note">Included in Professional and Premium.</p>
             </div>
         </section>
 
         <!-- BarbadosMenu -->
-        <section class="bm" id="barbadosmenu" aria-label="BarbadosMenu">
-            <div class="bm-copy">
-                <p class="bm-mark"><img class="bm-logo" src="https://barbadosmenu.com/barbadosmenu_logo.png" alt="BarbadosMenu" width="261" height="44" onerror="this.outerHTML='&lt;span class=&quot;bm-wm&quot;&gt;barbados&lt;span&gt;menu&lt;/span&gt;&lt;/span&gt;'"></p>
-                <h2 class="bm-h2">Every menu in Barbados, live.</h2>
-                <p class="bm-lede">Search a dish, pick a parish, see who's open now. Real menus from real kitchens, with prices in BBD or US$.</p>
-                <ul class="bm-points">
-                    <li>Hours, phone and every dish, kept current</li>
-                    <li>Order now or book a table from the restaurant's page</li>
-                    <li>Free for restaurants to list</li>
-                </ul>
-                <div class="bm-actions">
-                    <a class="bm-btn" href="https://barbadosmenu.com" target="_blank" rel="noopener">Visit barbadosmenu.com</a>
-                    <a class="bm-link" href="https://barbadosmenu.com" target="_blank" rel="noopener">Run a restaurant? List your menu free</a>
+        <section class="bm" id="barbadosmenu">
+            <div class="wrap bm-row">
+                <div class="bm-copy">
+                    <p class="bm-wm">barbados<span>menu</span></p>
+                    <h2>Every menu in Barbados, live.</h2>
+                    <p class="bm-lede">Search a dish, pick a parish and see who's open now. Restaurants list free.</p>
+                    <div class="actions">
+                        <a class="btn btn-bm" href="https://barbadosmenu.com" target="_blank" rel="noopener">Find a menu</a>
+                        <a class="text-link" href="https://barbadosmenu.com/#claim" target="_blank" rel="noopener">List your restaurant</a>
+                    </div>
                 </div>
-            </div>
-            <div class="bm-shots">
-                <img src="barbadosmenu-phone-list.webp" alt="BarbadosMenu on a phone: a list of restaurants showing open now and when each menu was updated" width="688" height="1420" loading="lazy">
-                <img src="barbadosmenu-phone-menu.webp" alt="BarbadosMenu on a phone: a restaurant page with hours, Order now and Book a table" width="688" height="1420" loading="lazy">
+                <div class="bm-shots">
+                    <img src="/barbadosmenu-phone-list.webp" alt="BarbadosMenu on a phone: restaurants with dishes, prices and opening status" width="688" height="1420" loading="lazy">
+                    <img src="/barbadosmenu-phone-menu.webp" alt="BarbadosMenu on a phone: a restaurant page with hours, Order now and Book a table" width="688" height="1420" loading="lazy">
+                </div>
             </div>
         </section>
 
-        <!-- About -->
-        <section class="section section-tint" id="about">
+        <!-- Services -->
+        <section class="services wrap" id="services">
+            <h2 class="h2">We also build for you</h2>
+            <ul>
+                <li><h3>Websites</h3><p>Built around how your business sells, and easy to use on a phone.</p></li>
+                <li><h3>Customer messages</h3><p>Replies, bookings and order updates on WhatsApp and Instagram.</p></li>
+                <li><h3>Chat assistants</h3><p>Answers from your own menu and policies, at any hour.</p></li>
+                <li><h3>Connected tools</h3><p>Your POS, spreadsheets and messages, without copying between them.</p></li>
+            </ul>
+            <p class="services-note">Restaurants are our focus. We also work with shops, distributors, clinics and service businesses.</p>
+        </section>
+
+        <!-- Why start with Arrilan -->
+        <section class="why" id="about">
             <div class="wrap">
-                <div class="about">
-                    <h2 class="h2">A studio for restaurants and growing businesses</h2>
-                    <div>
-                        <div class="about-copy">
-                            <p>Arrilan Digital Studio is based in Barbados and builds digital products and services for restaurants and growing businesses across the Caribbean.</p>
-                            <p>Most businesses we meet already have plenty of apps. What they're missing is a clear plan for how orders, messages and information should move between them, and what should happen when something goes wrong. We start with that plan, then choose the tools.</p>
-                            <p>We work best with owners who are tired of fixing the same problems every week, and with teams who have many tools but no flow.</p>
-                        </div>
-                        <div class="principles">
-                            <div>
-                                <h3>What we don't do</h3>
-                                <ul>
-                                    <li>One-off tool installs without a plan</li>
-                                    <li>Projects without documentation</li>
-                                    <li>Over-building for show</li>
-                                    <li>Setups you can't understand or control</li>
-                                </ul>
-                            </div>
-                        </div>
-                        <p class="about-cta"><a class="btn" href="#contact">Start the conversation</a></p>
-                    </div>
+                <h2 class="h2">Why start with Arrilan</h2>
+                <div class="cards">
+                    <div class="card"><h3>We call you</h3><p>Within 24 hours of signing up for Butta, Monday to Saturday.</p></div>
+                    <div class="card"><h3>We load your menu</h3><p>Your first 20 items on Free, or up to 100 on a paid plan.</p></div>
+                    <div class="card"><h3>No long contracts</h3><p>Start free, and move up when you get busy.</p></div>
+                    <div class="card"><h3>We're in Barbados</h3><p>Priced in BBD, with BimPay and 1stPay alongside card and cash.</p></div>
                 </div>
             </div>
         </section>
 
         <!-- Contact -->
-        <section class="section" id="contact">
-            <div class="wrap">
-                <div class="contact-grid">
-                    <div class="contact-side">
-                        <h2 class="h2">Tell us what you need</h2>
-                        <p class="lede">Share a few details and we'll reply by email. The first conversation is free.</p>
-                        <a class="link" href="https://wa.me/12462352393" target="_blank" rel="noopener">Or message us on WhatsApp</a>
-                    </div>
-                    <form action="https://api.web3forms.com/submit" method="POST" class="form">
-                        <input type="hidden" name="access_key" value="b10835e6-7ea6-4536-b6dc-b6089412c4c4">
+        <section class="contact wrap" id="contact">
+            <div>
+                <h2 class="h2">Tell us what you need</h2>
+                <p class="contact-lede">The first conversation is free.</p>
+                <a class="text-link" href="https://wa.me/12462352393" target="_blank" rel="noopener">Message us on WhatsApp</a>
+            </div>
+            <form class="form" action="https://api.web3forms.com/submit" method="POST">
+                <input type="hidden" name="access_key" value="b10835e6-7ea6-4536-b6dc-b6089412c4c4">
                         <input type="hidden" name="subject" value="New enquiry from Arrilan Digital Studio">
                         <input type="hidden" name="from_name" value="Arrilan Contact Form">
-                        <div class="field"><label for="name">Full name *</label><input class="input" type="text" id="name" name="name" required autocomplete="name"></div>
-                        <div class="field"><label for="contactEmail">Email address *</label><input class="input" type="email" id="contactEmail" name="email" required autocomplete="email"></div>
-                        <div class="field">
-                            <label for="help_area">What do you need help with most?</label>
-                            <select class="input" id="help_area" name="help_area" required>
-                                <option value="">Select one</option>
-                                <option value="operations">Orders and operations</option>
-                                <option value="customer_communication">Customer messages</option>
-                                <option value="content_marketing">Content and marketing</option>
-                                <option value="internal_workflows">Internal workflows</option>
-                                <option value="other">Something else</option>
-                            </select>
-                        </div>
-                        <div class="field">
-                            <fieldset>
-                                <legend>Tools you use now</legend>
-                                <div class="checks">
-                                    <label class="check"><input type="checkbox" name="tools[]" value="whatsapp"><span>WhatsApp</span></label>
-                                    <label class="check"><input type="checkbox" name="tools[]" value="monday"><span>Monday</span></label>
-                                    <label class="check"><input type="checkbox" name="tools[]" value="google_sheets"><span>Google Sheets</span></label>
-                                    <label class="check"><input type="checkbox" name="tools[]" value="pos"><span>POS system</span></label>
-                                    <label class="check"><input type="checkbox" name="tools[]" value="crm"><span>CRM</span></label>
-                                    <label class="check"><input type="checkbox" name="tools[]" value="other"><span>Other</span></label>
-                                </div>
-                            </fieldset>
-                        </div>
-                        <div class="field">
-                            <label for="volume">Orders, bookings or tasks per month</label>
-                            <select class="input" id="volume" name="volume" required>
-                                <option value="">Select one</option>
-                                <option value="under_100">Fewer than 100</option>
-                                <option value="100_1000">100 to 1,000</option>
-                                <option value="over_1000">More than 1,000</option>
-                            </select>
-                        </div>
-                        <div class="field"><label for="context">Anything else we should know? (optional)</label><textarea class="input" id="context" name="context" rows="4" placeholder="What is taking up the most time or causing the most mistakes right now?"></textarea></div>
-                        <button type="submit" class="btn">Send request</button>
-                        <p class="form-note">We'll reply by email.</p>
-                    </form>
-                </div>
-            </div>
+                <div><label for="name">Your name</label><input class="input" type="text" id="name" name="name" required autocomplete="name"></div>
+                <div><label for="email">Email address</label><input class="input" type="email" id="email" name="email" required autocomplete="email"></div>
+                <div><label for="context">What do you need help with?</label><textarea class="input" id="context" name="context" rows="4" required></textarea></div>
+                <div><button class="btn" type="submit">Send message</button></div>
+            </form>
         </section>
     </main>
 
     <!-- Footer -->
     <footer class="site-footer">
         <div class="wrap">
-            <div class="footer-grid">
-                <div>
-                    <img src="arrilan-logo.png" alt="Arrilan Digital Studio">
-                    <p class="footer-tag">Built for now. Ready for next.</p>
+            <div class="foot-row">
+                <div class="foot-about">
+                    <p class="foot-tag">Built for now. Ready for next.</p>
+                    <p class="foot-details">Arrilan Digital Studio<br>St. James, Barbados<br><a href="mailto:contact@arrilan.com">contact@arrilan.com</a><br><a href="tel:+12462352393">+1 246 235 2393</a></p>
                 </div>
-                <div>
-                    <h3>Services</h3>
-                    <ul>
-                        <li><a href="#services">Customer Concierge</a></li>
-                        <li><a href="#services">Custom Workflows</a></li>
-                        <li><a href="#butta">Butta</a></li>
-                        <li><a href="#barbadosmenu">BarbadosMenu</a></li>
-                    </ul>
-                </div>
-                <div>
-                    <h3>Company</h3>
-                    <ul>
-                        <li><a href="#about">About</a></li>
-                        <li><a href="blog/index.html">Blog</a></li>
-                        <li><a href="#contact">Contact</a></li>
-                    </ul>
-                </div>
-                <div>
-                    <h3>Find us</h3>
-                    <ul>
-                        <li><a href="https://wa.me/12462352393" target="_blank" rel="noopener">WhatsApp</a></li>
-                        <li><a href="https://www.instagram.com/arrilan.solutions" target="_blank" rel="noopener">Instagram</a></li>
-                        <li><a href="https://www.facebook.com/profile.php?id=61588364224601&name=xhp_nt__fb__action__open_user" target="_blank" rel="noopener">Facebook</a></li>
-                    </ul>
-                    <p>Serving businesses in Barbados and the Caribbean</p>
-                </div>
+                <ul class="foot-list">
+                    <li><a href="/butta">Butta</a></li>
+                    <li><a href="#barbadosmenu">BarbadosMenu</a></li>
+                    <li><a href="#services">Services</a></li>
+                    <li><a href="/blog/index.html">Blog</a></li>
+                </ul>
+                <ul class="foot-list">
+                    <li><a href="https://wa.me/12462352393" target="_blank" rel="noopener">WhatsApp</a></li>
+                    <li><a href="https://www.instagram.com/arrilan.solutions" target="_blank" rel="noopener">Instagram</a></li>
+                    <li><a href="https://www.facebook.com/profile.php?id=61588364224601" target="_blank" rel="noopener">Facebook</a></li>
+                </ul>
             </div>
-            <div class="footer-base">&copy; 2026 Arrilan Digital Studio. All rights reserved.</div>
+            <div class="foot-base">
+                <span>&copy; 2027 Arrilan Digital Studio</span>
+                <div class="foot-legal"><a href="/terms.html">Terms</a><a href="/privacy.html">Privacy</a><a href="/terms.html#refunds">Refunds</a></div>
+            </div>
         </div>
     </footer>
 
-    <script>
-        // Mobile menu
-        const mobileMenuBtn = document.getElementById('mobile-menu-btn');
-        const mobileMenuClose = document.getElementById('mobile-menu-close');
-        const mobileMenu = document.getElementById('mobile-menu');
-        const overlay = document.getElementById('overlay');
-
-        function openMobileMenu() {
-            mobileMenu.classList.add('active'); overlay.classList.add('active');
-            mobileMenu.setAttribute('aria-hidden', 'false'); mobileMenuBtn.setAttribute('aria-expanded', 'true');
-            lockPageScroll();
-        }
-        function closeMobileMenu() {
-            if (!mobileMenu.classList.contains('active')) return;
-            mobileMenu.classList.remove('active'); overlay.classList.remove('active');
-            mobileMenu.setAttribute('aria-hidden', 'true'); mobileMenuBtn.setAttribute('aria-expanded', 'false');
-            unlockPageScroll();
-        }
-        mobileMenuBtn.addEventListener('click', openMobileMenu);
-        mobileMenuClose.addEventListener('click', closeMobileMenu);
-        overlay.addEventListener('click', closeMobileMenu);
-        mobileMenu.querySelectorAll('a').forEach(a => a.addEventListener('click', closeMobileMenu));
-        window.addEventListener('resize', () => { if (window.innerWidth >= 900) closeMobileMenu(); });
-
-        // Chat widget: load on first interaction, or after 3 seconds
-        let botLoaded = false;
-        function loadBot() {
-            if (botLoaded) return;
-            botLoaded = true;
-            const botScript = document.createElement('script');
-            botScript.defer = true;
-            botScript.src = 'https://bot-8yai.onrender.com//widget.js';
-            botScript.setAttribute('data-bot-id', 'c7d73f15-823e-4332-9695-888e8d25193a');
-            document.body.appendChild(botScript);
-        }
-        window.addEventListener('scroll', loadBot, { once: true });
-        window.addEventListener('mousemove', loadBot, { once: true });
-        window.addEventListener('touchstart', loadBot, { once: true });
-        setTimeout(loadBot, 3000);
-
-        // Page scroll lock for the mobile menu
-        let lockedScrollY = 0;
-        function lockPageScroll() {
-            lockedScrollY = window.scrollY || window.pageYOffset;
-            document.documentElement.classList.add('menu-open');
-            document.body.classList.add('menu-open');
-            document.body.style.top = '-' + lockedScrollY + 'px';
-        }
-        function unlockPageScroll() {
-            if (!document.body.classList.contains('menu-open')) return;
-            document.documentElement.classList.remove('menu-open');
-            document.body.classList.remove('menu-open');
-            document.body.style.top = '';
-            document.documentElement.style.scrollBehavior = 'auto';
-            window.scrollTo(0, lockedScrollY);
-            document.documentElement.style.scrollBehavior = '';
-        }
-
-        document.addEventListener('keydown', e => { if (e.key === 'Escape') closeMobileMenu(); });
-    </script>
     <script defer src="/_vercel/insights/script.js"></script>
 </body>
 </html>
