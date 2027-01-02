@@ -52,16 +52,16 @@
         .actions { margin-top: 32px; display: flex; flex-wrap: wrap; align-items: center; gap: 14px 30px; }
 
         /* Header */
-        .site-header { position: sticky; top: 0; z-index: 50; color: var(--ink); background: rgba(255,255,255,.95); border-bottom: 1px solid rgba(11,37,69,.12); transition: background-color .25s, color .25s, border-color .25s; }
-        .site-header.on-dark { color: #fff; background: rgba(4,16,32,.94); border-bottom-color: rgba(255,255,255,.16); }
+        .site-header { position: sticky; top: 0; z-index: 50; color: var(--ink); background: rgba(255,255,255,.05); border-bottom: 1px solid rgba(11,37,69,.1); -webkit-backdrop-filter: blur(12px); backdrop-filter: blur(12px); transition: color .2s, border-color .2s; }
+        .site-header.on-dark { color: #fff; background: rgba(7,30,62,.05); border-bottom-color: rgba(255,255,255,.18); -webkit-backdrop-filter: blur(12px) saturate(140%) brightness(.62); backdrop-filter: blur(12px) saturate(140%) brightness(.62); }
         .site-header.on-dark :focus-visible { outline-color: #fff; }
+        /* A soft glow keeps the links readable while text and pictures pass behind them */
+        .site-header .nav-list a { text-shadow: 0 0 3px #fff, 0 0 6px #fff, 0 0 10px #fff, 0 0 14px #fff; }
+        .site-header.on-dark .nav-list a { text-shadow: 0 0 3px rgba(4,16,32,.9), 0 0 8px rgba(4,16,32,.8), 0 0 14px rgba(4,16,32,.6); }
+        .site-header .nav-logo { filter: drop-shadow(0 0 2px #fff) drop-shadow(0 0 5px #fff); }
+        .site-header.on-dark .nav-logo { filter: drop-shadow(0 0 5px rgba(4,16,32,.6)); }
         .nav-logo img + img, .on-dark .nav-logo img:first-child { display: none; }
         .on-dark .nav-logo img + img { display: block; }
-        @supports ((-webkit-backdrop-filter: blur(1px)) or (backdrop-filter: blur(1px))) {
-            .site-header { background: rgba(255,255,255,.48); -webkit-backdrop-filter: blur(10px) saturate(170%); backdrop-filter: blur(10px) saturate(170%); }
-            .site-header.on-dark { background: rgba(7,30,62,.52); -webkit-backdrop-filter: blur(10px) saturate(160%) brightness(.78); backdrop-filter: blur(10px) saturate(160%) brightness(.78); }
-        }
-        @media (prefers-reduced-transparency: reduce) { .site-header, .site-header.on-dark { -webkit-backdrop-filter: none; backdrop-filter: none; } .site-header { background: #fff; } .site-header.on-dark { background: #041020; } }
         .nav { padding-top: 14px; padding-bottom: 14px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 4px 28px; }
         .nav-logo { display: flex; align-items: center; min-height: 44px; }
         .nav-logo img { height: 40px; width: auto; }
