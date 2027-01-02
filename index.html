@@ -52,11 +52,16 @@
         .actions { margin-top: 32px; display: flex; flex-wrap: wrap; align-items: center; gap: 14px 30px; }
 
         /* Header */
-        .site-header { position: sticky; top: 0; z-index: 50; background: rgba(255,255,255,.94); border-bottom: 1px solid rgba(11,37,69,.14); }
+        .site-header { position: sticky; top: 0; z-index: 50; color: var(--ink); background: rgba(255,255,255,.95); border-bottom: 1px solid rgba(11,37,69,.12); transition: background-color .25s, color .25s, border-color .25s; }
+        .site-header.on-dark { color: #fff; background: rgba(4,16,32,.94); border-bottom-color: rgba(255,255,255,.16); }
+        .site-header.on-dark :focus-visible { outline-color: #fff; }
+        .nav-logo img + img, .on-dark .nav-logo img:first-child { display: none; }
+        .on-dark .nav-logo img + img { display: block; }
         @supports ((-webkit-backdrop-filter: blur(1px)) or (backdrop-filter: blur(1px))) {
-            .site-header { background: rgba(255,255,255,.72); -webkit-backdrop-filter: saturate(180%) blur(18px); backdrop-filter: saturate(180%) blur(18px); }
+            .site-header { background: rgba(255,255,255,.48); -webkit-backdrop-filter: blur(10px) saturate(170%); backdrop-filter: blur(10px) saturate(170%); }
+            .site-header.on-dark { background: rgba(7,30,62,.52); -webkit-backdrop-filter: blur(10px) saturate(160%) brightness(.78); backdrop-filter: blur(10px) saturate(160%) brightness(.78); }
         }
-        @media (prefers-reduced-transparency: reduce) { .site-header { background: #fff; -webkit-backdrop-filter: none; backdrop-filter: none; } }
+        @media (prefers-reduced-transparency: reduce) { .site-header, .site-header.on-dark { -webkit-backdrop-filter: none; backdrop-filter: none; } .site-header { background: #fff; } .site-header.on-dark { background: #041020; } }
         .nav { padding-top: 14px; padding-bottom: 14px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 4px 28px; }
         .nav-logo { display: flex; align-items: center; min-height: 44px; }
         .nav-logo img { height: 40px; width: auto; }
@@ -179,7 +184,7 @@
     <!-- Header -->
     <header class="site-header">
         <nav class="wrap nav" aria-label="Main">
-            <a class="nav-logo" href="#top" aria-label="Arrilan Digital Studio home"><img src="/arrilan-logo.png" alt="Arrilan Digital Studio" width="138" height="40"></a>
+            <a class="nav-logo" href="#top" aria-label="Arrilan Digital Studio home"><img src="/arrilan-logo.png" alt="" width="138" height="40"><img src="/arrilan-logo-white.png" alt="" width="138" height="40"></a>
             <ul class="nav-list">
                 <li><a href="/butta">Butta</a></li>
                 <li><a href="#barbadosmenu">BarbadosMenu</a></li>
@@ -321,6 +326,25 @@
         </div>
     </footer>
 
+    <script>
+        // The glass nav bar turns dark, with white text, while a dark section is behind it
+        (function () {
+            var header = document.querySelector('.site-header');
+            var dark = document.querySelectorAll('.butta, .bm, .site-footer');
+            var waiting = false;
+            function update() {
+                waiting = false;
+                var middle = Math.max(header.getBoundingClientRect().bottom, 0) / 2, on = false;
+                dark.forEach(function (el) { var r = el.getBoundingClientRect(); if (r.top <= middle && r.bottom > middle) on = true; });
+                header.classList.toggle('on-dark', on);
+            }
+            function queue() { if (!waiting) { waiting = true; requestAnimationFrame(update); } }
+            window.addEventListener('scroll', queue, { passive: true });
+            window.addEventListener('resize', queue);
+            window.addEventListener('load', update);
+            update();
+        })();
+    </script>
     <script defer src="/_vercel/insights/script.js"></script>
 </body>
 </html>
