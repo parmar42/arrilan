@@ -1,14 +1,8 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <!-- Google tag (gtag.js) -->
-    <script async src="https://www.googletagmanager.com/gtag/js?id=G-3MHX2BZKQ9"></script>
-    <script>
-        window.dataLayer = window.dataLayer || [];
-        function gtag(){dataLayer.push(arguments);}
-        gtag('js', new Date());
-        gtag('config', 'G-3MHX2BZKQ9');
-    </script>
+    <!-- Google Analytics, loaded only after the visitor accepts cookies -->
+    <script src="/consent.js"></script>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Arrilan Digital Studio | Built for now. Ready for next.</title>
@@ -35,13 +29,13 @@
             --pad: clamp(20px, 4vw, 48px);
         }
         *, *::before, *::after { box-sizing: border-box; }
-        html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
+        html { scroll-behavior: smooth; scroll-padding-top: 73px; -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
         body { margin: 0; font-family: var(--font); font-size: 1.0625rem; line-height: 1.55; color: var(--ink); background: #fff; -webkit-font-smoothing: antialiased; }
         img { display: block; max-width: 100%; height: auto; }
         h1, h2, h3, p, ul { margin: 0; }
         ul { padding: 0; list-style: none; }
         :focus-visible { outline: 3px solid var(--blue-ink); outline-offset: 3px; }
-        .skip { position: absolute; left: -9999px; top: 8px; background: var(--ink); color: #fff; padding: 10px 16px; z-index: 10; }
+        .skip { position: fixed; left: -9999px; top: 8px; background: var(--ink); color: #fff; padding: 10px 16px; z-index: 60; }
         .skip:focus { left: 8px; }
         .wrap { max-width: 1200px; margin: 0 auto; padding-left: var(--pad); padding-right: var(--pad); }
         .h2 { font-size: clamp(2.125rem, 4.6vw, 3.75rem); font-weight: 800; line-height: 1.03; letter-spacing: -0.035em; text-wrap: balance; }
@@ -58,7 +52,11 @@
         .actions { margin-top: 32px; display: flex; flex-wrap: wrap; align-items: center; gap: 14px 30px; }
 
         /* Header */
-        .site-header { border-bottom: 1px solid var(--line); }
+        .site-header { position: sticky; top: 0; z-index: 50; background: rgba(255,255,255,.94); border-bottom: 1px solid rgba(11,37,69,.14); }
+        @supports ((-webkit-backdrop-filter: blur(1px)) or (backdrop-filter: blur(1px))) {
+            .site-header { background: rgba(255,255,255,.72); -webkit-backdrop-filter: saturate(180%) blur(18px); backdrop-filter: saturate(180%) blur(18px); }
+        }
+        @media (prefers-reduced-transparency: reduce) { .site-header { background: #fff; -webkit-backdrop-filter: none; backdrop-filter: none; } }
         .nav { padding-top: 14px; padding-bottom: 14px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 4px 28px; }
         .nav-logo { display: flex; align-items: center; min-height: 44px; }
         .nav-logo img { height: 40px; width: auto; }
@@ -66,8 +64,20 @@
         .nav-list a { display: block; padding: 10px 0; font-weight: 600; font-size: 1rem; color: inherit; text-decoration: none; }
         .nav-list a:hover { text-decoration: underline; text-decoration-color: var(--blue); text-decoration-thickness: 2px; text-underline-offset: 6px; }
 
+        /* On phones the logo row scrolls away and only the links stay */
+        @media (max-width: 559px) {
+            .site-header { top: -58px; }
+            .nav { padding-bottom: 8px; }
+            .nav-logo { flex-basis: 100%; }
+            html { scroll-padding-top: 54px; }
+        }
+        @media (max-width: 359px) {
+            .nav-list { gap: 0 11px; }
+            .nav-list a { font-size: 0.9375rem; }
+        }
+
         /* Hero */
-        .hero { padding-top: clamp(48px, 7vw, 96px); padding-bottom: clamp(48px, 6vw, 84px); }
+        .hero { scroll-margin-top: 200px; padding-top: clamp(48px, 7vw, 96px); padding-bottom: clamp(48px, 6vw, 84px); }
         .hero h1 { font-size: clamp(2.875rem, 7.8vw, 6.875rem); font-weight: 800; line-height: 0.96; letter-spacing: -0.045em; text-wrap: balance; }
         .hero-stop { display: inline-block; width: 0.17em; height: 0.17em; background: var(--blue); margin-left: 0.07em; transform-origin: 0 100%; animation: stop-in .7s cubic-bezier(.2,.8,.2,1) .35s backwards; }
         @keyframes stop-in { from { transform: scale(0); } to { transform: scale(1); } }
@@ -167,7 +177,7 @@
     <a class="skip" href="#main">Skip to content</a>
 
     <!-- Header -->
-    <header class="site-header" id="top">
+    <header class="site-header">
         <nav class="wrap nav" aria-label="Main">
             <a class="nav-logo" href="#top" aria-label="Arrilan Digital Studio home"><img src="/arrilan-logo.png" alt="Arrilan Digital Studio" width="138" height="40"></a>
             <ul class="nav-list">
@@ -181,7 +191,7 @@
 
     <main id="main">
         <!-- Hero -->
-        <section class="hero wrap">
+        <section class="hero wrap" id="top">
             <h1>We build the digital side of your restaurant<span class="hero-stop" aria-hidden="true"></span></h1>
             <div class="hero-row">
                 <p>Online ordering, kitchen screens, websites and customer chat for restaurants in Barbados and across the Caribbean.</p>
